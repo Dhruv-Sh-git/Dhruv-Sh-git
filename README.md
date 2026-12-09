@@ -103,7 +103,7 @@ reach_me: dhruvshaswat25@gmail.com
   </tr>
 </table>
 <p align="center">
-  <img src="https://trophy.ryglcloud.net/?username=Dhruv-Sh-git&theme=highcontrast&no-frame=true&no-bg=true&margin-w=4&column=5&row=1" alt="Dhruv's GitHub Trophies" />
+  <img src="https://trophy.ryglcloud.net/?username=Dhruv-Sh-git&theme=darkhub&no-frame=true&no-bg=true&margin-w=100&column=5&row=1" alt="Dhruv's GitHub Trophies" />
 </p>
 <!-- <img src="https://user-images.githubusercontent.com/74038190/212284115-f47cd8ff-2ffb-4b04-b5bf-4d1c14c0247f.gif"
   width=100% /> -->
