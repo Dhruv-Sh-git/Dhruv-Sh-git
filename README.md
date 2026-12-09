@@ -9,8 +9,8 @@
 src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExcDFwZzQ1NzMyemQ0dTdsYzhtcjhpZjZ4ZTk2ZHFvaHpiZ3F2MngybyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/31vamYdZV5ISQ/giphy.gif" /> 
 </h1>
 <h3 align="center">A Calm Problem Solver & Developer from India 🇮🇳</h3>
-<img src="https://user-images.githubusercontent.com/74038190/212284115-f47cd8ff-2ffb-4b04-b5bf-4d1c14c0247f.gif"
-  width=100% />
+<!-- <img src="https://user-images.githubusercontent.com/74038190/212284115-f47cd8ff-2ffb-4b04-b5bf-4d1c14c0247f.gif"
+  width=100% /> -->
 <!-- Single Row Three-Column Layout -->
 <table align="center" width="100%" style="border: none; border-collapse: collapse;">
   <tr>
@@ -102,5 +102,8 @@ reach_me: dhruvshaswat25@gmail.com
 </td>
   </tr>
 </table>
-<img src="https://user-images.githubusercontent.com/74038190/212284115-f47cd8ff-2ffb-4b04-b5bf-4d1c14c0247f.gif"
-  width=100% />
+<p align="center">
+  <img src="https://trophy.ryglcloud.net/?username=Dhruv-Sh-git&theme=highcontrast&no-frame=true&no-bg=true&margin-w=4&column=5&row=1" alt="Dhruv's GitHub Trophies" />
+</p>
+<!-- <img src="https://user-images.githubusercontent.com/74038190/212284115-f47cd8ff-2ffb-4b04-b5bf-4d1c14c0247f.gif"
+  width=100% /> -->
