@@ -34,36 +34,186 @@ INTRO = ("I’m an ECE undergrad at BIT Mesra, class of 2027,", "and I work on "
 
 
 def intro(data):
-    lc, cf = data["leetcode"], data["codeforces"]
-    d = Doc(W, 338, f"{INTRO[0]} {INTRO[1]}{INTRO[2]}{INTRO[3]} LeetCode {lc['badge']} {lc['rating']}, "
-                    f"Codeforces {cf['rank']} {cf['rating']}, 1000+ problems solved.")
+    d = Doc(W, 204, f"{INTRO[0]} {INTRO[1]}{INTRO[2]}{INTRO[3]}")
     d.backdrop(glow=(0.82, 0.0), glow_strength=0.24)
     X, track = 56, -0.8
     size = 42
     while measure(INTRO[0], size, "d7", track) > W - 2 * X:
         size -= 0.5
-    y1, y2 = 96, 96 + size * 1.3
+    y1, y2 = 92, 92 + size * 1.3
     d.add(f'<g class="rise">{d.text(INTRO[0], X, y1, size, "d7", TEXT, track=track)}</g>',
           f'<g class="rise" style="animation-delay:.15s">', d.text(INTRO[1], X, y2, size, "d7", TEXT, track=track))
     x = X + measure(INTRO[1], size, "d7", track)
     d.add(d.ember_text(INTRO[2], x, y2, size, "d7", track=track))
     x += measure(INTRO[2], size, "d7", track)
     d.add(d.text(INTRO[3], x, y2, size, "d7", TEXT, track=track), "</g>")
+    return d.render()
 
-    tiles = [
-        (str(lc["rating"]), f"LEETCODE {lc['badge'].upper()} · TOP {lc['top']}%"),
-        (str(cf["rating"]), f"CODEFORCES {cf['rank'].upper()}"),
-        ("1000+", "PROBLEMS SOLVED"),
-    ]
-    gap, top = 16, 198
-    tw = (W - 2 * X - gap * (len(tiles) - 1)) / len(tiles)
-    for i, (value, label) in enumerate(tiles):
-        tx = X + i * (tw + gap)
-        d.add(f'<g class="rise" style="animation-delay:{n(.3 + i * .1)}s">'
-              f'<rect x="{n(tx)}" y="{top}" width="{n(tw)}" height="100" rx="18" fill="{PANEL}" stroke="{BORDER}"/>',
-              d.odometer(value, tx + 26, top + 54, 44, "d7", TEXT, delay=.6 + i * .12, track=-1),
-              d.label(label, tx + 26, top + 80, 13.5, tw - 52),
-              "</g>")
+
+def badge(label, value):
+    """Two-part flat badge, drawn at 2x to sit beside the profile view counter."""
+    size, h, pad, track = 20, 56, 18, 2.4
+    lw = round(measure(label, size, "d7", track) - track + pad * 2)
+    vw = round(measure(value, size, "d7", track) - track + pad * 2)
+    d = Doc(lw + vw, h, f"{label}: {value}")
+    d.add(f'<rect width="{lw}" height="{h}" fill="#555"/>',
+          f'<rect x="{lw}" width="{vw}" height="{h}" fill="{EMBER2}"/>',
+          d.text(label, pad, h / 2 + 7, size, "d7", "#fff", track=track),
+          d.text(value, lw + pad, h / 2 + 7, size, "d7", "#fff", track=track))
+    return d.render()
+
+
+def badges(data):
+    lc, cf = data["leetcode"], data["codeforces"]
+    return {
+        "badge-leetcode.svg": badge(f"LEETCODE {lc['badge'].upper()}", str(lc["rating"])),
+        "badge-codeforces.svg": badge(f"CODEFORCES {cf['rank'].upper()}", str(cf["rating"])),
+        "badge-solved.svg": badge("PROBLEMS SOLVED", "1000+"),
+    }
+
+
+# --------------------------------------------------------------------------
+# section headers
+# --------------------------------------------------------------------------
+def section(title, note=""):
+    d = Doc(W, 76, f"{title}. {note}".strip())
+    d.backdrop(glow=(0.02, 0.5), radius=20, grid=False, glow_strength=0.24)
+    line = d.ember((36, 0, 300, 0))
+    d.add(f'<g class="rise">{d.text(title, 36, 49, 28, "d7", TEXT, track=-0.4)}</g>',
+          f'<path class="draw" pathLength="1" d="M36 75 H300" stroke="url(#{line})" stroke-width="2.5" '
+          f'stroke-linecap="round" fill="none" style="animation-delay:.2s"/>')
+    if note:
+        d.add(f'<g class="fade" style="animation-delay:.3s">'
+              f'{d.label(note, W - 36, 47, 14.5, 620, fill=MUTED, track=1, anchor="end")}</g>')
+    return d.render()
+
+
+# --------------------------------------------------------------------------
+# open source rows
+# --------------------------------------------------------------------------
+def slug(owner, repo):
+    return "oss-" + "".join(c if c.isalnum() else "-" for c in f"{owner}-{repo}".lower()) + ".svg"
+
+
+def _arrow(x, y):
+    return (f'<path d="M{x} {y + 6} l12 -12 m-9 0 h9 v9" fill="none" stroke="{EMBER2}" stroke-width="2.4" '
+            f'stroke-linecap="round" stroke-linejoin="round"/>')
+
+
+def oss_row(data, owner, repo, counts, last, index):
+    d = Doc(W, 74, f"{owner}/{repo}: {counts['merged']} merged. Latest: {last['title']}")
+    d.backdrop(glow=(1.0, 0.5), radius=18, grid=False, glow_strength=0.12)
+    ember = d.ember()
+    cy, x = 37, 26
+    avatar = data["avatars"].get(owner)
+    clip = d.uid("av")
+    d.defs.append(f'<clipPath id="{clip}"><rect x="{x}" y="{cy - 17}" width="34" height="34" rx="8"/></clipPath>')
+    d.add(f'<g class="rise" style="animation-delay:{n(index * .06)}s">'
+          f'<rect x="{x}" y="{cy - 17}" width="34" height="34" rx="8" fill="#fff"/>')
+    if avatar:
+        d.add(f'<image href="{avatar}" x="{x}" y="{cy - 17}" width="34" height="34" clip-path="url(#{clip})"/>')
+    else:
+        d.add(d.text(owner[0].upper(), x + 17, cy + 8, 22, "d7", BG, anchor="middle"))
+    name_x = x + 50
+    d.add(d.text(owner, name_x, cy + 7, 20, "d7", TEXT))
+    ox = name_x + measure(owner, 20, "d7")
+    repo_text = fit(" / " + repo, 17, "m4", 400 - (ox - name_x))
+    d.add(d.text(repo_text, ox, cy + 6.5, 17, "m4", MUTED))
+    # latest merge
+    tx, right = 500, W - 76
+    count = str(counts["merged"])
+    cw = measure(count, 30, "d7") + measure(" merged", 13.5, "m4", 1) + 8
+    title_x = tx + measure(f"#{last['number']}  ", 15.5, "m7")
+    d.add(d.text(f"#{last['number']}", tx, cy + 6, 15.5, "m7", EMBER2),
+          d.text(fit(last["title"], 15.5, "m4", right - cw - 30 - title_x), title_x, cy + 6, 15.5, "m4", SOFT),
+          d.text(count, right - measure(" merged", 13.5, "m4", 1) - 8, cy + 11, 30, "d7", f"url(#{ember})", anchor="end"),
+          d.text("merged", right, cy + 7, 13.5, "m4", MUTED, anchor="end", track=1),
+          _arrow(W - 50, cy), "</g>")
+    return d.render()
+
+
+def oss_review(data, up, waiting):
+    """One row naming the best-known projects with pull requests still open."""
+    d = Doc(W, 74, f"{up['open']} more pull requests in review, including "
+                   + ", ".join("/".join(k) for k in waiting[:5]) + ".")
+    d.backdrop(glow=(0.0, 0.5), radius=18, grid=False, glow_strength=0.12)
+    cy = 37
+    head = f"{up['open']} more in review"
+    d.add(f'<g class="rise"><circle cx="42" cy="{cy}" r="6" fill="{EMBER3}"/>'
+          f'<circle class="ping" cx="42" cy="{cy}" r="6" fill="{EMBER3}"/>',
+          d.text(head, 66, cy + 7, 20, "d7", TEXT), "</g>")
+    cx = 66 + measure(head, 20, "d7") + 26
+    shown = 0
+    d.add('<g class="fade" style="animation-delay:.25s">')
+    for owner, repo in waiting:
+        name = f"{owner}/{repo}"
+        w = measure(name, 14, "m4") + 24
+        if cx + w > W - 150:
+            break
+        svg, w = d.chip(name, cx, cy - 16, 14, "m4", SOFT, PANEL2, BORDER, pad=12, h=32)
+        d.add(svg)
+        cx += w + 8
+        shown += 1
+    if len(waiting) > shown:
+        d.add(d.text(f"+{len(waiting) - shown} more", cx + 6, cy + 5, 14, "m4", MUTED))
+    d.add("</g>", _arrow(W - 50, cy))
+    return d.render()
+
+
+def oss(data):
+    """Row images for the open-source section, plus the order they go in."""
+    up = upstream(data)
+    merged = sorted(((k, v) for k, v in up["repos"].items() if v["merged"]),
+                    key=lambda kv: (-kv[1]["merged"], kv[0][1].lower()))
+    out = {}
+    for i, ((owner, repo), counts) in enumerate(merged):
+        last = max((p for p in up["prs"] if p["merged"] and (p["owner"], p["repo"]) == (owner, repo)),
+                   key=lambda p: p["when"])
+        out[slug(owner, repo)] = oss_row(data, owner, repo, counts, last, i)
+    waiting = sorted((k for k, v in up["repos"].items() if not v["merged"]),
+                     key=lambda k: -data["stars"].get("/".join(k), 0))
+    if waiting:
+        out["oss-in-review.svg"] = oss_review(data, up, waiting)
+    return out
+
+
+# --------------------------------------------------------------------------
+# experience
+# --------------------------------------------------------------------------
+EXPERIENCE = [
+    ("2026", "HireNeuron", "Software developer intern, May to July",
+     "React modules against 20+ REST APIs, admin impersonation with role-based access, "
+     "live sync across 15+ data tables."),
+    ("2025", "Hackaway 2025", "1st place", "AFK Guardian, a real-time productivity monitor, built in 16 hours."),
+    ("2025", "NXP AIM 2025", "Regional finalist", "Top 50 teams in India in NXP’s AI in Mobility competition."),
+    ("2024 –", "Robolution, BIT Mesra", "Web master",
+     "Leading a team of 10+ developers on the robotics club’s site. Workshops and hackathons for 150+ students."),
+]
+
+
+def experience(data):
+    rows, y = [], 58
+    for year, name, role, detail in EXPERIENCE:
+        lines = wrap(detail, 17, "d5", 880)
+        rows.append((y, year, name, role, lines))
+        y += 44 + len(lines) * 25 + 30
+    d = Doc(W, y - 18, "Experience. " + " ".join(f"{name}, {role}: {detail}" for _, name, role, detail in EXPERIENCE))
+    d.backdrop(glow=(0.0, 0.0), glow_strength=0.2)
+    rail = 222
+    line = d.ember((0, rows[0][0], 0, rows[-1][0]))
+    d.add(f'<path class="draw" pathLength="1" d="M{rail} {rows[0][0] - 6} V{rows[-1][0] - 6}" fill="none" '
+          f'stroke="url(#{line})" stroke-width="2.5" stroke-linecap="round"/>')
+    for i, (ry, year, name, role, lines) in enumerate(rows):
+        d.add(f'<g class="rise" style="animation-delay:{n(.1 + i * .14)}s">',
+              d.text(year, rail - 34, ry, 17, "m7", EMBER2, anchor="end", track=0.5),
+              f'<circle cx="{rail}" cy="{ry - 6}" r="7" fill="{BG}" stroke="{EMBER2}" stroke-width="2.5"/>',
+              d.text(name, rail + 36, ry + 1, 24, "d7", TEXT, track=-0.3))
+        chip, _ = d.chip(role, rail + 36 + measure(name, 24, "d7", -0.3) + 16, ry - 21, 13.5, "m4", SOFT,
+                         PANEL2, BORDER, pad=12, h=30)
+        d.add(chip)
+        for k, text in enumerate(lines):
+            d.add(d.text(text, rail + 36, ry + 34 + k * 25, 17, "d5", MUTED))
+        d.add("</g>")
     return d.render()
 
 
@@ -185,6 +335,22 @@ def _motif_pipeline(d, x, y):
     return "".join(out)
 
 
+def _motif_editor(d, x, y):
+    """A small editor typing out a solution."""
+    d.css.append("@keyframes type{0%{transform:scaleX(0)}12%,88%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}"
+                 ".ln{transform-box:fill-box;transform-origin:left center;animation:type 6s ease-out infinite both}")
+    out = [f'<rect x="{x}" y="{y}" width="160" height="168" rx="12" fill="{PANEL}" stroke="{BORDER}"/>',
+           f'<path d="M{x} {y + 28} H{x + 160}" stroke="{BORDER}"/>']
+    for i, c in enumerate((EMBER1, EMBER3, GREEN)):
+        out.append(f'<circle cx="{x + 16 + i * 14}" cy="{y + 14}" r="4" fill="{c}" fill-opacity=".85"/>')
+    lines = [(0, 62, EMBER2), (14, 96, SOFT), (28, 70, MUTED), (28, 104, MUTED), (14, 52, SOFT),
+             (0, 34, EMBER2), (0, 84, GREEN)]
+    for i, (indent, w, color) in enumerate(lines):
+        out.append(f'<rect class="ln" x="{x + 16 + indent}" y="{y + 44 + i * 17}" width="{w}" height="7" '
+                   f'rx="3.5" fill="{color}" fill-opacity=".8" style="animation-delay:{n(i * .42)}s"/>')
+    return "".join(out)
+
+
 def _motif_eye(d, x, y):
     """An eye that keeps watching."""
     d.css.append("@keyframes look{0%,100%{transform:translateX(-20px)}50%{transform:translateX(20px)}}"
@@ -203,6 +369,22 @@ def _motif_eye(d, x, y):
             + d.text("PRESENT", cx - 40, y + 169, 12.5, "m7", MUTED, track=2))
 
 
+def _motif_sonar(d, x, y):
+    """A sensor pinging outward until it finds something."""
+    d.css.append("@keyframes wave{0%{opacity:0}25%{opacity:.9}100%{opacity:0}}")
+    ox, oy = x + 8, y + 160
+    out = [f'<circle cx="{ox}" cy="{oy}" r="6" fill="{EMBER2}"/>']
+    for i, r in enumerate((44, 78, 112, 146)):
+        out.append(f'<path d="M{ox + r} {oy} A{r} {r} 0 0 0 {ox} {oy - r}" fill="none" stroke="{EMBER2}" '
+                   f'stroke-width="2" stroke-linecap="round" opacity="{n(.75 - i * .15)}" '
+                   f'style="animation:wave 2.4s ease-out {n(i * .32)}s infinite"/>')
+    bx, by = ox + 96, oy - 86
+    out.append(f'<circle cx="{bx}" cy="{by}" r="7" fill="{EMBER3}"/>'
+               f'<circle class="ping" cx="{bx}" cy="{by}" r="7" fill="{EMBER3}" style="animation-delay:1.1s"/>'
+               + d.text("elephant · 0.93", bx - 38, by - 18, 12.5, "m4", SOFT))
+    return "".join(out)
+
+
 PROJECTS = [
     {
         "file": "card-cortexa.svg", "url": "https://github.com/Dhruv-Sh-git/CORTEXA",
@@ -212,11 +394,25 @@ PROJECTS = [
         "chips": ["LangGraph", "FastAPI", "Qdrant", "Postgres", "Next.js"],
     },
     {
+        "file": "card-interview.svg", "url": "https://github.com/Dhruv-Sh-git/Interview-AI",
+        "kicker": "AI INTERVIEWER", "name": "Interview AI", "motif": _motif_editor,
+        "body": "Runs DSA and system-design interviews: questions built from the résumé, "
+                "a live code workspace, a scored report.",
+        "chips": ["Next.js", "TypeScript", "Tailwind"],
+    },
+    {
         "file": "card-afk.svg", "url": "https://github.com/Dhruv-Sh-git/Hackaway_AFK_Guardian",
         "kicker": "1ST PLACE · HACKAWAY 2025", "name": "AFK Guardian", "motif": _motif_eye,
         "body": "Real-time presence tracking from eye, voice and input signals, with a live "
                 "dashboard. Built in a 16-hour hackathon.",
         "chips": ["React", "Flask", "MediaPipe", "Python"],
+    },
+    {
+        "file": "card-farm.svg", "url": "https://github.com/Dhruv-Sh-git/Farm-Automation",
+        "kicker": "EDGE AI · RASPBERRY PI", "name": "Farm Automation", "motif": _motif_sonar,
+        "body": "An ultrasonic sensor wakes the camera, YOLO names the animal, and a matching "
+                "deterrent sound plays. All on a Pi 4.",
+        "chips": ["Python", "YOLOv5", "OpenCV", "Raspberry Pi"],
     },
 ]
 
@@ -381,11 +577,19 @@ def stats(data):
 
 # --------------------------------------------------------------------------
 def everything(data):
+    up = upstream(data)
     out = {
         "intro.svg": intro(data),
+        "head-oss.svg": section("Open source", f"{up['merged']} merged · {up['open']} in review · "
+                                               f"{len(up['repos'])} repos"),
+        "head-projects.svg": section("Projects"),
+        "head-experience.svg": section("Experience"),
         "agentflow.svg": agentflow(data),
         "stats.svg": stats(data),
+        "experience.svg": experience(data),
         "footer.svg": footer(data),
+        **badges(data),
+        **oss(data),
     }
     for p in PROJECTS:
         out[p["file"]] = card(p)

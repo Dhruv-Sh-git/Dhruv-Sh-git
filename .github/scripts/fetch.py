@@ -1,9 +1,12 @@
 """Live numbers for the profile: upstream pull requests and contest ratings."""
 
 import base64
+import http.client
 import json
 import os
 import re
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections import defaultdict
@@ -20,9 +23,19 @@ LAST_GOOD = Path(__file__).with_name("last_good.json")
 AGENT = "profile-readme-build"
 
 
-def _open(url, data=None, headers=None, timeout=30):
+def _open(url, data=None, headers=None, timeout=30, tries=4):
+    """urlopen with a few retries, since a dropped connection should not fail the build."""
     req = urllib.request.Request(url, data=data, headers={"User-Agent": AGENT, **(headers or {})})
-    return urllib.request.urlopen(req, timeout=timeout)
+    for attempt in range(tries):
+        try:
+            return urllib.request.urlopen(req, timeout=timeout)
+        except urllib.error.HTTPError as err:
+            if err.code < 500 or attempt == tries - 1:
+                raise
+        except (urllib.error.URLError, http.client.HTTPException, OSError):
+            if attempt == tries - 1:
+                raise
+        time.sleep(2 * (attempt + 1))
 
 
 def github(url):

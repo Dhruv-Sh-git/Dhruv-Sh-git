@@ -1,21 +1,10 @@
 """The live parts of README.md: the open-source block and the numbers quoted in the prose."""
 
 import re
-from datetime import datetime
-
+import art
 from art import upstream
 
 START, END = "<!-- OSS:START -->", "<!-- OSS:END -->"
-TITLE_WIDTH = 64
-IN_REVIEW_NAMES = 6
-
-
-def esc(text):
-    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-
-
-def clip(text, width):
-    return text if len(text) <= width else text[: width - 1].rstrip() + "…"
 
 
 def face(owner, size=20):
@@ -30,29 +19,18 @@ def oss_block(data):
     def mine(owner, repo):
         return f"https://github.com/{owner}/{repo}/pulls?q=is%3Apr+author%3A{user}"
 
-    merged = sorted(((k, v) for k, v in up["repos"].items() if v["merged"]),
-                    key=lambda kv: (-kv[1]["merged"], kv[0][1].lower()))
-    out = [START, "<table>",
-           '  <tr><th align="left">Project</th><th>Merged</th><th align="left">Latest merge</th><th></th></tr>']
-    for (owner, repo), counts in merged:
-        last = max((p for p in up["prs"] if p["merged"] and (p["owner"], p["repo"]) == (owner, repo)),
-                   key=lambda p: p["when"])
-        when = datetime.strptime(last["when"][:10], "%Y-%m-%d").strftime("%b %d").replace(" 0", " ")
-        out.append(
-            f'  <tr><td>{face(owner)} <a href="{mine(owner, repo)}"><b>{owner}</b>/{repo}</a></td>'
-            f'<td align="center"><b>{counts["merged"]}</b></td>'
-            f'<td><a href="{last["url"]}">#{last["number"]}</a> {esc(clip(last["title"], TITLE_WIDTH))}</td>'
-            f'<td><sub>{when.replace(" ", "&nbsp;")}</sub></td></tr>')
-    out += ["</table>", ""]
-
-    # Repos with nothing merged yet, best known first.
-    waiting = sorted((k for k, v in up["repos"].items() if not v["merged"]),
-                     key=lambda k: -data["stars"].get("/".join(k), 0))
-    if waiting:
-        names = ", ".join(f'<a href="{mine(o, r)}">{o}/{r}</a>' for o, r in waiting[:IN_REVIEW_NAMES])
-        more = len(waiting) - IN_REVIEW_NAMES
-        out += [f'<sub><b>{up["open"]} more in review</b>, including {names}'
-                + (f" and {more} other projects" if more > 0 else "") + ".</sub>", ""]
+    rows = art.oss(data)
+    out = [START, '<p align="center">']
+    for name in rows:
+        if name == "oss-in-review.svg":
+            link = f"https://github.com/search?q=is%3Apr+is%3Aopen+author%3A{user}+-user%3A{user}&type=pullrequests"
+            alt = f'{up["open"]} more pull requests in review'
+        else:
+            owner, repo = next(k for k in up["repos"] if art.slug(*k) == name)
+            link = mine(owner, repo)
+            alt = f'{owner}/{repo}: {up["repos"][(owner, repo)]["merged"]} merged'
+        out.append(f'  <a href="{link}"><img src="assets/{name}" width="100%" alt="{alt}" /></a>')
+    out += ["</p>", ""]
 
     out += ["<details>",
             f'<summary><b>Full ledger</b> · {len(up["repos"])} repositories</summary>',

@@ -3,9 +3,16 @@
   .github/scripts/build.py, which runs every 6 hours. Edit the scripts, not the SVGs.
 -->
 
-<img src="assets/intro.svg" width="100%" alt="I'm an ECE undergrad at BIT Mesra, class of 2027, and I work on backend and AI-agent systems. LeetCode Knight, Codeforces Specialist, 1000+ problems solved." />
+<p align="center">
+  <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExcDFwZzQ1NzMyemQ0dTdsYzhtcjhpZjZ4ZTk2ZHFvaHpiZ3F2MngybyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/31vamYdZV5ISQ/giphy.gif" height="84" alt="Pikachu dancing" />
+</p>
+
+<img src="assets/intro.svg" width="100%" alt="I'm an ECE undergrad at BIT Mesra, class of 2027, and I work on backend and AI-agent systems." />
 
 <p align="center">
+  <a href="https://leetcode.com/u/dhruv-bit/"><img src="assets/badge-leetcode.svg" height="28" alt="LeetCode Knight" /></a>
+  <a href="https://codeforces.com/profile/Dr3w"><img src="assets/badge-codeforces.svg" height="28" alt="Codeforces Specialist" /></a>
+  <img src="assets/badge-solved.svg" height="28" alt="1000+ problems solved" />
   <img src="https://komarev.com/ghpvc/?username=dhruv-sh-git&base=0&label=PROFILE+VIEWS&color=FF8A2A&style=for-the-badge" height="28" alt="Profile views" />
 </p>
 
@@ -18,21 +25,21 @@
   <a href="https://codeforces.com/profile/Dr3w"><img src="assets/btn-codeforces.svg" height="40" alt="Codeforces" /></a>
 </p>
 
-### Open source
+<br>
+
+<img src="assets/head-oss.svg" width="100%" alt="Open source" />
 
 <!-- OSS:START -->
-<table>
-  <tr><th align="left">Project</th><th>Merged</th><th align="left">Latest merge</th><th></th></tr>
-  <tr><td><img src="https://github.com/apache.png?size=40" width="20" height="20" alt="" align="top" /> <a href="https://github.com/apache/iceberg-python/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><b>apache</b>/iceberg-python</a></td><td align="center"><b>12</b></td><td><a href="https://github.com/apache/iceberg-python/pull/4907">#4907</a> Core: Find gzip metadata files from a numeric version hint</td><td><sub>Dec&nbsp;20</sub></td></tr>
-  <tr><td><img src="https://github.com/kubernetes-sigs.png?size=40" width="20" height="20" alt="" align="top" /> <a href="https://github.com/kubernetes-sigs/inference-perf/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><b>kubernetes-sigs</b>/inference-perf</a></td><td align="center"><b>8</b></td><td><a href="https://github.com/kubernetes-sigs/inference-perf/pull/1253">#1253</a> fix: skip configured-stage validation for load sweeps (#1252)</td><td><sub>Dec&nbsp;20</sub></td></tr>
-  <tr><td><img src="https://github.com/microsoft.png?size=40" width="20" height="20" alt="" align="top" /> <a href="https://github.com/microsoft/agent-framework/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><b>microsoft</b>/agent-framework</a></td><td align="center"><b>7</b></td><td><a href="https://github.com/microsoft/agent-framework/pull/10198">#10198</a> fix(python:ag-ui,core): preserve server error codes in AG-UI RU…</td><td><sub>Dec&nbsp;16</sub></td></tr>
-  <tr><td><img src="https://github.com/NVIDIA.png?size=40" width="20" height="20" alt="" align="top" /> <a href="https://github.com/NVIDIA/NeMo-Relay/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><b>NVIDIA</b>/NeMo-Relay</a></td><td align="center"><b>7</b></td><td><a href="https://github.com/NVIDIA/NeMo-Relay/pull/2179">#2179</a> fix(codecs): map Anthropic model_context_window_exceeded to len…</td><td><sub>Dec&nbsp;19</sub></td></tr>
-  <tr><td><img src="https://github.com/huggingface.png?size=40" width="20" height="20" alt="" align="top" /> <a href="https://github.com/huggingface/huggingface_hub/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><b>huggingface</b>/huggingface_hub</a></td><td align="center"><b>1</b></td><td><a href="https://github.com/huggingface/huggingface_hub/pull/5641">#5641</a> Don't warn on repo folders holding only marker folders</td><td><sub>Dec&nbsp;21</sub></td></tr>
-  <tr><td><img src="https://github.com/comet-ml.png?size=40" width="20" height="20" alt="" align="top" /> <a href="https://github.com/comet-ml/opik/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><b>comet-ml</b>/opik</a></td><td align="center"><b>1</b></td><td><a href="https://github.com/comet-ml/opik/pull/10416">#10416</a> feat: preview CSV attachments as a table</td><td><sub>Dec&nbsp;21</sub></td></tr>
-  <tr><td><img src="https://github.com/aws-powertools.png?size=40" width="20" height="20" alt="" align="top" /> <a href="https://github.com/aws-powertools/powertools-lambda-typescript/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><b>aws-powertools</b>/powertools-lambda-typescript</a></td><td align="center"><b>1</b></td><td><a href="https://github.com/aws-powertools/powertools-lambda-typescript/pull/6091">#6091</a> fix(commons): report missing required number and boolean env va…</td><td><sub>Dec&nbsp;18</sub></td></tr>
-</table>
-
-<sub><b>40 more in review</b>, including <a href="https://github.com/openclaw/openclaw/pulls?q=is%3Apr+author%3ADhruv-Sh-git">openclaw/openclaw</a>, <a href="https://github.com/kubernetes/kubernetes/pulls?q=is%3Apr+author%3ADhruv-Sh-git">kubernetes/kubernetes</a>, <a href="https://github.com/apache/airflow/pulls?q=is%3Apr+author%3ADhruv-Sh-git">apache/airflow</a>, <a href="https://github.com/Automattic/mongoose/pulls?q=is%3Apr+author%3ADhruv-Sh-git">Automattic/mongoose</a>, <a href="https://github.com/jaegertracing/jaeger/pulls?q=is%3Apr+author%3ADhruv-Sh-git">jaegertracing/jaeger</a>, <a href="https://github.com/NVIDIA/NemoClaw/pulls?q=is%3Apr+author%3ADhruv-Sh-git">NVIDIA/NemoClaw</a> and 13 other projects.</sub>
+<p align="center">
+  <a href="https://github.com/apache/iceberg-python/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><img src="assets/oss-apache-iceberg-python.svg" width="100%" alt="apache/iceberg-python: 12 merged" /></a>
+  <a href="https://github.com/kubernetes-sigs/inference-perf/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><img src="assets/oss-kubernetes-sigs-inference-perf.svg" width="100%" alt="kubernetes-sigs/inference-perf: 8 merged" /></a>
+  <a href="https://github.com/microsoft/agent-framework/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><img src="assets/oss-microsoft-agent-framework.svg" width="100%" alt="microsoft/agent-framework: 7 merged" /></a>
+  <a href="https://github.com/NVIDIA/NeMo-Relay/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><img src="assets/oss-nvidia-nemo-relay.svg" width="100%" alt="NVIDIA/NeMo-Relay: 7 merged" /></a>
+  <a href="https://github.com/huggingface/huggingface_hub/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><img src="assets/oss-huggingface-huggingface-hub.svg" width="100%" alt="huggingface/huggingface_hub: 1 merged" /></a>
+  <a href="https://github.com/comet-ml/opik/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><img src="assets/oss-comet-ml-opik.svg" width="100%" alt="comet-ml/opik: 1 merged" /></a>
+  <a href="https://github.com/aws-powertools/powertools-lambda-typescript/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><img src="assets/oss-aws-powertools-powertools-lambda-typescript.svg" width="100%" alt="aws-powertools/powertools-lambda-typescript: 1 merged" /></a>
+  <a href="https://github.com/search?q=is%3Apr+is%3Aopen+author%3ADhruv-Sh-git+-user%3ADhruv-Sh-git&type=pullrequests"><img src="assets/oss-in-review.svg" width="100%" alt="40 more pull requests in review" /></a>
+</p>
 
 <details>
 <summary><b>Full ledger</b> · 26 repositories</summary>
@@ -73,7 +80,9 @@
 </details>
 <!-- OSS:END -->
 
-### Projects
+<br>
+
+<img src="assets/head-projects.svg" width="100%" alt="Projects" />
 
 <a href="https://github.com/Dhruv-Sh-git/AgentflowAI">
   <img src="assets/agentflow.svg" width="100%" alt="AgentflowAI: a multi-agent AI platform split into microservices on AWS ECS Fargate. A React client talks through a load balancer to an API gateway, which routes to auth, chat, agent and billing services backed by Redis, MongoDB, Qdrant, Amazon S3 and Razorpay." />
@@ -81,18 +90,21 @@
 
 <p align="center">
   <a href="https://github.com/Dhruv-Sh-git/CORTEXA"><img src="assets/card-cortexa.svg" width="49.5%" alt="CORTEXA: an autonomous PM agent. Planner, research, analyzer and generator agents reason over your own documents. LangGraph, FastAPI, Qdrant, Postgres, Next.js." /></a>
+  <a href="https://github.com/Dhruv-Sh-git/Interview-AI"><img src="assets/card-interview.svg" width="49.5%" alt="Interview AI: runs DSA and system-design interviews with questions built from the résumé, a live code workspace and a scored report. Next.js, TypeScript, Tailwind." /></a>
+</p>
+<p align="center">
   <a href="https://github.com/Dhruv-Sh-git/Hackaway_AFK_Guardian"><img src="assets/card-afk.svg" width="49.5%" alt="AFK Guardian, 1st place at Hackaway 2025: real-time presence tracking from eye, voice and input signals with a live dashboard, built in a 16-hour hackathon. React, Flask, MediaPipe, Python." /></a>
+  <a href="https://github.com/Dhruv-Sh-git/Farm-Automation"><img src="assets/card-farm.svg" width="49.5%" alt="Farm Automation: an ultrasonic sensor wakes the camera, YOLO names the animal and a matching deterrent sound plays, all on a Raspberry Pi 4. Python, YOLOv5, OpenCV." /></a>
 </p>
 
 <a href="https://leetcode.com/u/dhruv-bit/">
   <img src="assets/stats.svg" width="100%" alt="LeetCode activity over the last year, and the languages I write most." />
 </a>
 
-### Experience
+<br>
 
-- **HireNeuron**, software developer intern, May to July 2026. React modules against 20+ REST APIs, admin impersonation with role-based access, live sync across 15+ data tables.
-- **Hackaway 2025**, 1st place with [AFK Guardian](https://github.com/Dhruv-Sh-git/Hackaway_AFK_Guardian), built in 16 hours.
-- **NXP AIM 2025**, regional finalist, top 50 teams in India.
-- **[Robolution](https://robolution-bitm.vercel.app/), BIT Mesra**, web master since 2024, leading a team of 10+ developers.
+<img src="assets/head-experience.svg" width="100%" alt="Experience" />
+
+<img src="assets/experience.svg" width="100%" alt="HireNeuron, software developer intern, May to July 2026: React modules against 20+ REST APIs, admin impersonation with role-based access, live sync across 15+ data tables. Hackaway 2025, 1st place with AFK Guardian, built in 16 hours. NXP AIM 2025, regional finalist, top 50 teams in India. Robolution, BIT Mesra, web master since 2024, leading a team of 10+ developers." />
 
 <img src="assets/footer.svg" width="100%" alt="Work in silence. Think in depth. Let outcomes talk." />
