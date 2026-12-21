@@ -110,7 +110,7 @@ reach_me: dhruvshaswat25@gmail.com
   <img src="https://img.shields.io/badge/merged-42-2EA043?style=for-the-badge&labelColor=0D1117" alt="merged: 42" />
   <img src="https://img.shields.io/badge/in%20review-43-F8D866?style=for-the-badge&labelColor=0D1117" alt="in review: 43" />
   <img src="https://img.shields.io/badge/repos-28-F80D00?style=for-the-badge&labelColor=0D1117" alt="repos: 28" />
-  <img src="https://img.shields.io/badge/orgs-18-F80D00?style=for-the-badge&labelColor=0D1117" alt="orgs: 18" />
+  <img src="https://img.shields.io/badge/orgs-17-F80D00?style=for-the-badge&labelColor=0D1117" alt="orgs: 17" />
 </p>
 
 <p align="center">
@@ -118,7 +118,6 @@ reach_me: dhruvshaswat25@gmail.com
   <a href="https://github.com/kubernetes-sigs" title="kubernetes-sigs · 10 PRs"><img src="https://github.com/kubernetes-sigs.png?size=80" width="40" height="40" alt="kubernetes-sigs" /></a>
   <a href="https://github.com/microsoft" title="microsoft · 9 PRs"><img src="https://github.com/microsoft.png?size=80" width="40" height="40" alt="microsoft" /></a>
   <a href="https://github.com/NVIDIA" title="NVIDIA · 9 PRs"><img src="https://github.com/NVIDIA.png?size=80" width="40" height="40" alt="NVIDIA" /></a>
-  <a href="https://github.com/AnKiT-GaRG2" title="AnKiT-GaRG2 · 7 PRs"><img src="https://github.com/AnKiT-GaRG2.png?size=80" width="40" height="40" alt="AnKiT-GaRG2" /></a>
   <a href="https://github.com/comet-ml" title="comet-ml · 3 PRs"><img src="https://github.com/comet-ml.png?size=80" width="40" height="40" alt="comet-ml" /></a>
   <a href="https://github.com/sympy" title="sympy · 3 PRs"><img src="https://github.com/sympy.png?size=80" width="40" height="40" alt="sympy" /></a>
   <a href="https://github.com/aws-powertools" title="aws-powertools · 2 PRs"><img src="https://github.com/aws-powertools.png?size=80" width="40" height="40" alt="aws-powertools" /></a>
@@ -132,6 +131,7 @@ reach_me: dhruvshaswat25@gmail.com
   <a href="https://github.com/huggingface" title="huggingface · 1 PR"><img src="https://github.com/huggingface.png?size=80" width="40" height="40" alt="huggingface" /></a>
   <a href="https://github.com/meshery" title="meshery · 1 PR"><img src="https://github.com/meshery.png?size=80" width="40" height="40" alt="meshery" /></a>
   <a href="https://github.com/open-telemetry" title="open-telemetry · 1 PR"><img src="https://github.com/open-telemetry.png?size=80" width="40" height="40" alt="open-telemetry" /></a>
+  <br><sub>+ others · 7 PRs</sub>
 </p>
 
 <pre>
@@ -159,8 +159,6 @@ reach_me: dhruvshaswat25@gmail.com
   <tr><td><img src="https://github.com/kubernetes-sigs.png?size=40" width="16" height="16" /> <a href="https://github.com/kubernetes-sigs/inference-perf/pulls?q=is%3Apr+author%3ADhruv-Sh-git">kubernetes-sigs/inference-perf</a></td><td align="center">8</td><td align="center">1</td><td><code>████████░</code></td></tr>
   <tr><td><img src="https://github.com/microsoft.png?size=40" width="16" height="16" /> <a href="https://github.com/microsoft/agent-framework/pulls?q=is%3Apr+author%3ADhruv-Sh-git">microsoft/agent-framework</a></td><td align="center">7</td><td align="center">0</td><td><code>███████</code></td></tr>
   <tr><td><img src="https://github.com/NVIDIA.png?size=40" width="16" height="16" /> <a href="https://github.com/NVIDIA/NeMo-Relay/pulls?q=is%3Apr+author%3ADhruv-Sh-git">NVIDIA/NeMo-Relay</a></td><td align="center">7</td><td align="center">0</td><td><code>███████</code></td></tr>
-  <tr><td><img src="https://github.com/AnKiT-GaRG2.png?size=40" width="16" height="16" /> <a href="https://github.com/AnKiT-GaRG2/dashboard-ui/pulls?q=is%3Apr+author%3ADhruv-Sh-git">AnKiT-GaRG2/dashboard-ui</a></td><td align="center">3</td><td align="center">1</td><td><code>███░</code></td></tr>
-  <tr><td><img src="https://github.com/AnKiT-GaRG2.png?size=40" width="16" height="16" /> <a href="https://github.com/AnKiT-GaRG2/AFK_Guardian_System/pulls?q=is%3Apr+author%3ADhruv-Sh-git">AnKiT-GaRG2/AFK_Guardian_System</a></td><td align="center">2</td><td align="center">1</td><td><code>██░</code></td></tr>
   <tr><td><img src="https://github.com/comet-ml.png?size=40" width="16" height="16" /> <a href="https://github.com/comet-ml/opik/pulls?q=is%3Apr+author%3ADhruv-Sh-git">comet-ml/opik</a></td><td align="center">1</td><td align="center">2</td><td><code>█░░</code></td></tr>
   <tr><td><img src="https://github.com/aws-powertools.png?size=40" width="16" height="16" /> <a href="https://github.com/aws-powertools/powertools-lambda-typescript/pulls?q=is%3Apr+author%3ADhruv-Sh-git">aws-powertools/powertools-lambda-typescript</a></td><td align="center">1</td><td align="center">1</td><td><code>█░</code></td></tr>
   <tr><td><img src="https://github.com/huggingface.png?size=40" width="16" height="16" /> <a href="https://github.com/huggingface/huggingface_hub/pulls?q=is%3Apr+author%3ADhruv-Sh-git">huggingface/huggingface_hub</a></td><td align="center">1</td><td align="center">0</td><td><code>█</code></td></tr>
@@ -183,6 +181,7 @@ reach_me: dhruvshaswat25@gmail.com
   <tr><td><img src="https://github.com/apache.png?size=40" width="16" height="16" /> <a href="https://github.com/apache/polaris/pulls?q=is%3Apr+author%3ADhruv-Sh-git">apache/polaris</a></td><td align="center">0</td><td align="center">1</td><td><code>░</code></td></tr>
   <tr><td><img src="https://github.com/microsoft.png?size=40" width="16" height="16" /> <a href="https://github.com/microsoft/PyRIT/pulls?q=is%3Apr+author%3ADhruv-Sh-git">microsoft/PyRIT</a></td><td align="center">0</td><td align="center">1</td><td><code>░</code></td></tr>
   <tr><td><img src="https://github.com/kubeflow.png?size=40" width="16" height="16" /> <a href="https://github.com/kubeflow/trainer/pulls?q=is%3Apr+author%3ADhruv-Sh-git">kubeflow/trainer</a></td><td align="center">0</td><td align="center">1</td><td><code>░</code></td></tr>
+  <tr><td><i>Others</i> · 2 repos</td><td align="center">5</td><td align="center">2</td><td><code>█████░░</code></td></tr>
 </table>
 
 <sub>█ merged · ░ in review · closed-unmerged PRs are left out</sub>
