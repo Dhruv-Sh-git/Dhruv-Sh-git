@@ -102,9 +102,10 @@ reach_me: dhruvshaswat25@gmail.com
 </td>
   </tr>
 </table>
-<!-- UPSTREAM:START -->
-<h2 align="center">🛰️ Upstream</h2>
-<p align="center"><i>Code I've shipped into other people's codebases. Pulled live from GitHub, re-synced every 6 hours.</i></p>
+<!-- OSS:START -->
+<p align="center">
+  <img src="assets/oss-header.svg" width="100%" alt="Open Source Contributions. The work speaks for itself. A live feed of code I've shipped across open-source projects, synced every 6 hours." />
+</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/merged-42-2EA043?style=for-the-badge&labelColor=0D1117" alt="merged: 42" />
@@ -135,7 +136,7 @@ reach_me: dhruvshaswat25@gmail.com
 </p>
 
 <pre>
-<b>dhruv@upstream</b>:~$ git log --author=Dhruv-Sh-git --merged --upstream -n 8
+<b>dhruv@open-source</b>:~$ git log --author=Dhruv-Sh-git --merged -n 8
 
 <b>✔</b> Dec 21  <a href="https://github.com/comet-ml/opik/pull/10416">opik#10416</a>            feat: preview CSV attachments as a table
 <b>✔</b> Dec 21  <a href="https://github.com/huggingface/huggingface_hub/pull/5641">huggingface_hub#5641</a>  Don't warn on repo folders holding only marker folders
@@ -186,7 +187,7 @@ reach_me: dhruvshaswat25@gmail.com
 
 <sub>█ merged · ░ in review · closed-unmerged PRs are left out</sub>
 </details>
-<!-- UPSTREAM:END -->
+<!-- OSS:END -->
 
 <p align="center">
   <img src="https://trophy.ryglcloud.net/?username=Dhruv-Sh-git&theme=darkhub&no-frame=true&no-bg=true&margin-w=100&column=5&row=1" alt="Dhruv's GitHub Trophies" />

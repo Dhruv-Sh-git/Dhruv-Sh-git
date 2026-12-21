@@ -1,4 +1,4 @@
-name: Sync upstream contributions
+name: Sync open source contributions
 
 on:
   schedule:
@@ -12,11 +12,11 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Rebuild the Upstream section
+      - name: Rebuild the Open Source Contributions section
         run: python .github/scripts/upstream.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -28,5 +28,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git commit -am "chore: sync upstream contributions"
+          git commit -am "chore: sync open source contributions"
           git push

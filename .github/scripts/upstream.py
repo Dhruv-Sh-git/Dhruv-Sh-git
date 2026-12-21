@@ -1,8 +1,8 @@
-"""Rebuild the "Upstream" section of README.md from live GitHub data.
+"""Rebuild the "Open Source Contributions" section of README.md from live GitHub data.
 
 Finds every pull request the user opened in repositories they don't own,
 drops the ones closed without merging, and renders the block between
-<!-- UPSTREAM:START --> and <!-- UPSTREAM:END -->.
+<!-- OSS:START --> and <!-- OSS:END -->.
 
 Standard library only. Needs GITHUB_TOKEN in the environment.
 """
@@ -18,7 +18,7 @@ from pathlib import Path
 
 USER = os.environ.get("UPSTREAM_USER", "Dhruv-Sh-git")
 README = Path(__file__).resolve().parents[2] / "README.md"
-START, END = "<!-- UPSTREAM:START -->", "<!-- UPSTREAM:END -->"
+START, END = "<!-- OSS:START -->", "<!-- OSS:END -->"
 LOG_LINES = 8
 TITLE_WIDTH = 56
 REPO_WIDTH = 22
@@ -102,9 +102,11 @@ def render(prs):
 
     out = [
         START,
-        '<h2 align="center">🛰️ Upstream</h2>',
-        '<p align="center"><i>Code I\'ve shipped into other people\'s codebases. '
-        'Pulled live from GitHub, re-synced every 6 hours.</i></p>',
+        '<p align="center">',
+        '  <img src="assets/oss-header.svg" width="100%" '
+        'alt="Open Source Contributions. The work speaks for itself. A live feed of code '
+        'I\'ve shipped across open-source projects, synced every 6 hours." />',
+        "</p>",
         "",
         '<p align="center">',
         "  " + badge("merged", merged, GREEN),
@@ -130,7 +132,7 @@ def render(prs):
     shipped = sorted((p for p in prs if p["merged"]), key=lambda p: p["when"], reverse=True)[:LOG_LINES]
     refs = [f"{clip(p['repo'], REPO_WIDTH)}#{p['number']}" for p in shipped]
     col = max(map(len, refs), default=0)
-    out.append(f"<b>dhruv@upstream</b>:~$ git log --author={USER} --merged --upstream -n {LOG_LINES}")
+    out.append(f"<b>dhruv@open-source</b>:~$ git log --author={USER} --merged -n {LOG_LINES}")
     out.append("")
     for p, ref in zip(shipped, refs):
         date = datetime.strptime(p["when"][:10], "%Y-%m-%d").strftime("%b %d")
