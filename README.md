@@ -109,7 +109,7 @@ reach_me: dhruvshaswat25@gmail.com
 
 <p align="center">
   <img src="https://img.shields.io/badge/merged-42-2EA043?style=for-the-badge&labelColor=0D1117" alt="merged: 42" />
-  <img src="https://img.shields.io/badge/in%20review-43-F8D866?style=for-the-badge&labelColor=0D1117" alt="in review: 43" />
+  <img src="https://img.shields.io/badge/in%20review-42-F8D866?style=for-the-badge&labelColor=0D1117" alt="in review: 42" />
   <img src="https://img.shields.io/badge/repos-28-F80D00?style=for-the-badge&labelColor=0D1117" alt="repos: 28" />
   <img src="https://img.shields.io/badge/orgs-17-F80D00?style=for-the-badge&labelColor=0D1117" alt="orgs: 17" />
 </p>
@@ -125,13 +125,13 @@ reach_me: dhruvshaswat25@gmail.com
   <a href="https://github.com/jaegertracing" title="jaegertracing · 2 PRs"><img src="https://github.com/jaegertracing.png?size=80" width="40" height="40" alt="jaegertracing" /></a>
   <a href="https://github.com/kubeflow" title="kubeflow · 2 PRs"><img src="https://github.com/kubeflow.png?size=80" width="40" height="40" alt="kubeflow" /></a>
   <a href="https://github.com/kubernetes" title="kubernetes · 2 PRs"><img src="https://github.com/kubernetes.png?size=80" width="40" height="40" alt="kubernetes" /></a>
-  <a href="https://github.com/openclaw" title="openclaw · 2 PRs"><img src="https://github.com/openclaw.png?size=80" width="40" height="40" alt="openclaw" /></a>
   <a href="https://github.com/openkruise" title="openkruise · 2 PRs"><img src="https://github.com/openkruise.png?size=80" width="40" height="40" alt="openkruise" /></a>
   <a href="https://github.com/Automattic" title="Automattic · 1 PR"><img src="https://github.com/Automattic.png?size=80" width="40" height="40" alt="Automattic" /></a>
   <a href="https://github.com/GoogleCloudPlatform" title="GoogleCloudPlatform · 1 PR"><img src="https://github.com/GoogleCloudPlatform.png?size=80" width="40" height="40" alt="GoogleCloudPlatform" /></a>
   <a href="https://github.com/huggingface" title="huggingface · 1 PR"><img src="https://github.com/huggingface.png?size=80" width="40" height="40" alt="huggingface" /></a>
   <a href="https://github.com/meshery" title="meshery · 1 PR"><img src="https://github.com/meshery.png?size=80" width="40" height="40" alt="meshery" /></a>
   <a href="https://github.com/open-telemetry" title="open-telemetry · 1 PR"><img src="https://github.com/open-telemetry.png?size=80" width="40" height="40" alt="open-telemetry" /></a>
+  <a href="https://github.com/openclaw" title="openclaw · 1 PR"><img src="https://github.com/openclaw.png?size=80" width="40" height="40" alt="openclaw" /></a>
   <br><sub>+ others · 7 PRs</sub>
 </p>
 
@@ -147,7 +147,7 @@ reach_me: dhruvshaswat25@gmail.com
 <b>✔</b> Dec 20  <a href="https://github.com/kubernetes-sigs/inference-perf/pull/1250">inference-perf#1250</a>   fix: correct concurrent-stage rate warning (#1246)
 <b>✔</b> Dec 19  <a href="https://github.com/NVIDIA/NeMo-Relay/pull/2179">NeMo-Relay#2179</a>       fix(codecs): map Anthropic model_context_window_exceede…
 
-<i>+ 43 more in review across 25 repos</i>
+<i>+ 42 more in review across 25 repos</i>
 </pre>
 
 <details>
@@ -166,7 +166,6 @@ reach_me: dhruvshaswat25@gmail.com
   <tr><td><img src="https://github.com/sympy.png?size=40" width="16" height="16" /> <a href="https://github.com/sympy/sympy/pulls?q=is%3Apr+author%3ADhruv-Sh-git">sympy/sympy</a></td><td align="center">0</td><td align="center">3</td><td><code>░░░</code></td></tr>
   <tr><td><img src="https://github.com/openkruise.png?size=40" width="16" height="16" /> <a href="https://github.com/openkruise/kruise/pulls?q=is%3Apr+author%3ADhruv-Sh-git">openkruise/kruise</a></td><td align="center">0</td><td align="center">2</td><td><code>░░</code></td></tr>
   <tr><td><img src="https://github.com/kubernetes.png?size=40" width="16" height="16" /> <a href="https://github.com/kubernetes/kubernetes/pulls?q=is%3Apr+author%3ADhruv-Sh-git">kubernetes/kubernetes</a></td><td align="center">0</td><td align="center">2</td><td><code>░░</code></td></tr>
-  <tr><td><img src="https://github.com/openclaw.png?size=40" width="16" height="16" /> <a href="https://github.com/openclaw/openclaw/pulls?q=is%3Apr+author%3ADhruv-Sh-git">openclaw/openclaw</a></td><td align="center">0</td><td align="center">2</td><td><code>░░</code></td></tr>
   <tr><td><img src="https://github.com/microsoft.png?size=40" width="16" height="16" /> <a href="https://github.com/microsoft/agent-governance-toolkit/pulls?q=is%3Apr+author%3ADhruv-Sh-git">microsoft/agent-governance-toolkit</a></td><td align="center">0</td><td align="center">1</td><td><code>░</code></td></tr>
   <tr><td><img src="https://github.com/apache.png?size=40" width="16" height="16" /> <a href="https://github.com/apache/airflow/pulls?q=is%3Apr+author%3ADhruv-Sh-git">apache/airflow</a></td><td align="center">0</td><td align="center">1</td><td><code>░</code></td></tr>
   <tr><td><img src="https://github.com/kubeflow.png?size=40" width="16" height="16" /> <a href="https://github.com/kubeflow/hub/pulls?q=is%3Apr+author%3ADhruv-Sh-git">kubeflow/hub</a></td><td align="center">0</td><td align="center">1</td><td><code>░</code></td></tr>
@@ -178,6 +177,7 @@ reach_me: dhruvshaswat25@gmail.com
   <tr><td><img src="https://github.com/Automattic.png?size=40" width="16" height="16" /> <a href="https://github.com/Automattic/mongoose/pulls?q=is%3Apr+author%3ADhruv-Sh-git">Automattic/mongoose</a></td><td align="center">0</td><td align="center">1</td><td><code>░</code></td></tr>
   <tr><td><img src="https://github.com/NVIDIA.png?size=40" width="16" height="16" /> <a href="https://github.com/NVIDIA/NemoClaw/pulls?q=is%3Apr+author%3ADhruv-Sh-git">NVIDIA/NemoClaw</a></td><td align="center">0</td><td align="center">1</td><td><code>░</code></td></tr>
   <tr><td><img src="https://github.com/NVIDIA.png?size=40" width="16" height="16" /> <a href="https://github.com/NVIDIA/Nomos/pulls?q=is%3Apr+author%3ADhruv-Sh-git">NVIDIA/Nomos</a></td><td align="center">0</td><td align="center">1</td><td><code>░</code></td></tr>
+  <tr><td><img src="https://github.com/openclaw.png?size=40" width="16" height="16" /> <a href="https://github.com/openclaw/openclaw/pulls?q=is%3Apr+author%3ADhruv-Sh-git">openclaw/openclaw</a></td><td align="center">0</td><td align="center">1</td><td><code>░</code></td></tr>
   <tr><td><img src="https://github.com/open-telemetry.png?size=40" width="16" height="16" /> <a href="https://github.com/open-telemetry/opentelemetry-collector-contrib/pulls?q=is%3Apr+author%3ADhruv-Sh-git">open-telemetry/opentelemetry-collector-contrib</a></td><td align="center">0</td><td align="center">1</td><td><code>░</code></td></tr>
   <tr><td><img src="https://github.com/apache.png?size=40" width="16" height="16" /> <a href="https://github.com/apache/polaris/pulls?q=is%3Apr+author%3ADhruv-Sh-git">apache/polaris</a></td><td align="center">0</td><td align="center">1</td><td><code>░</code></td></tr>
   <tr><td><img src="https://github.com/microsoft.png?size=40" width="16" height="16" /> <a href="https://github.com/microsoft/PyRIT/pulls?q=is%3Apr+author%3ADhruv-Sh-git">microsoft/PyRIT</a></td><td align="center">0</td><td align="center">1</td><td><code>░</code></td></tr>
