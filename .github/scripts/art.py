@@ -28,122 +28,42 @@ def upstream(data):
 
 
 # --------------------------------------------------------------------------
-# hero
+# intro
 # --------------------------------------------------------------------------
-def hero(data):
-    up = upstream(data)
+INTRO = ("I’m an ECE undergrad at BIT Mesra, class of 2027,", "and I work on ", "backend and AI-agent systems", ".")
+
+
+def intro(data):
     lc, cf = data["leetcode"], data["codeforces"]
-    d = Doc(W, 640, f"Dhruv Shaswat, full-stack and AI systems engineer. {up['merged']} pull requests "
-                    f"merged upstream across {up['merged_orgs']} open-source organizations. "
-                    f"LeetCode {lc['badge']} {lc['rating']}, Codeforces {cf['rank']} {cf['rating']}.")
-    d.backdrop(glow=(0.86, 0.08), glow_strength=0.26)
-    ember = d.ember()
-    X = 72
+    d = Doc(W, 338, f"{INTRO[0]} {INTRO[1]}{INTRO[2]}{INTRO[3]} LeetCode {lc['badge']} {lc['rating']}, "
+                    f"Codeforces {cf['rank']} {cf['rating']}, 1000+ problems solved.")
+    d.backdrop(glow=(0.82, 0.0), glow_strength=0.24)
+    X, track = 56, -0.8
+    size = 42
+    while measure(INTRO[0], size, "d7", track) > W - 2 * X:
+        size -= 0.5
+    y1, y2 = 96, 96 + size * 1.3
+    d.add(f'<g class="rise">{d.text(INTRO[0], X, y1, size, "d7", TEXT, track=track)}</g>',
+          f'<g class="rise" style="animation-delay:.15s">', d.text(INTRO[1], X, y2, size, "d7", TEXT, track=track))
+    x = X + measure(INTRO[1], size, "d7", track)
+    d.add(d.ember_text(INTRO[2], x, y2, size, "d7", track=track))
+    x += measure(INTRO[2], size, "d7", track)
+    d.add(d.text(INTRO[3], x, y2, size, "d7", TEXT, track=track), "</g>")
 
-    # -- left: identity ----------------------------------------------------
-    d.add(f'<g class="fade"><circle cx="{X + 6}" cy="87" r="5" fill="{GREEN}"/>'
-          f'<circle class="ping" cx="{X + 6}" cy="87" r="5" fill="{GREEN}"/>',
-          d.text("SOFTWARE ENGINEER  ·  BIT MESRA ’27  ·  INDIA", X + 24, 92.5, 15.5, "m4", MUTED, track=2.2),
-          "</g>")
-    d.add(f'<g class="rise" style="animation-delay:.1s">{d.text("Dhruv", X - 6, 216, 124, "d7", TEXT, track=-3)}</g>',
-          f'<g class="rise" style="animation-delay:.22s">'
-          f'{d.ember_text("Shaswat", X - 6, 330, 124, "d7", track=-3)}</g>',
-          f'<g class="rise" style="animation-delay:.36s">'
-          f'{d.text("Full-stack & AI systems engineer", X, 388, 30, "d5", SOFT)}</g>')
-    phrases = [
-        f"{up['merged']} pull requests merged upstream",
-        f"{up['open']} more in review",
-        f"LeetCode {lc['badge']} · Codeforces {cf['rank']}",
-    ]
-    d.add(f'<g class="fade" style="animation-delay:.6s">'
-          f'<path d="M{X} 431 l9 8 l-9 8" fill="none" stroke="{EMBER2}" stroke-width="3" '
-          f'stroke-linecap="round" stroke-linejoin="round"/>',
-          typed(d, phrases, X + 26, 446, 20, "m4", TEXT),
-          "</g>")
-
-    # -- right: merges flowing into main -----------------------------------
-    rows = sorted(((k, v["merged"]) for k, v in up["repos"].items() if v["merged"]),
-                  key=lambda kv: (-kv[1], kv[0][1].lower()))
-    extra = None
-    if len(rows) > 7:
-        rest = rows[6:]
-        rows, extra = rows[:6], (len(rest), sum(c for _, c in rest))
-    x0, cw, trunk, top, tile_y = 632, 362, 1096, 104, 500
-    ember_v = d.ember((0, 70, 0, tile_y))
-    step = 49 if len(rows) + bool(extra) >= 7 else 54
-    d.add(f'<g class="fade" style="animation-delay:.3s">',
-          d.text("MERGED INTO", x0 + 4, 66, 13.5, "m4", MUTED, track=2.4),
-          d.text("PRS", x0 + cw - 14, 66, 13.5, "m4", MUTED, anchor="end", track=2.4),
-          d.text("main", trunk, 56, 14, "m4", MUTED, anchor="middle"),
-          "</g>")
-    d.add(f'<path class="draw" pathLength="1" d="M{trunk} 70 V{tile_y}" fill="none" '
-          f'stroke="url(#{ember_v})" stroke-width="3" stroke-linecap="round" style="animation-delay:.4s"/>',
-          f'<circle cx="{trunk}" cy="70" r="5" fill="{BG}" stroke="{EMBER1}" stroke-width="2.5"/>')
-
-    entries = [(f"{o}", r, c, data["avatars"].get(o)) for (o, r), c in rows]
-    if extra:
-        entries.append((f"+ {extra[0]} more repos", "", extra[1], None))
-    for i, (owner, repo, count, avatar) in enumerate(entries):
-        cy = top + i * step
-        delay = 0.5 + i * 0.09
-        path = elbow(x0 + cw, cy, trunk, cy + 36, 36)
-        # chip
-        chip = [f'<rect x="{x0}" y="{cy - 19}" width="{cw}" height="38" rx="11" fill="{PANEL}" '
-                f'stroke="{BORDER}"/>']
-        tx = x0 + 14
-        if repo:
-            clip = d.uid("av")
-            d.defs.append(f'<clipPath id="{clip}"><rect x="{x0 + 8}" y="{cy - 12}" width="24" height="24" '
-                          f'rx="6"/></clipPath>')
-            chip.append(f'<rect x="{x0 + 8}" y="{cy - 12}" width="24" height="24" rx="6" fill="#fff"/>')
-            if avatar:
-                chip.append(f'<image href="{avatar}" x="{x0 + 8}" y="{cy - 12}" width="24" height="24" '
-                            f'clip-path="url(#{clip})"/>')
-            else:
-                chip.append(d.text(owner[0].upper(), x0 + 20, cy + 6, 16, "d7", BG, anchor="middle"))
-            tx = x0 + 42
-        chip.append(d.text(owner, tx, cy + 5.5, 16, "d7", TEXT))
-        count_w = measure(str(count), 16, "m7")
-        if repo:
-            ox = tx + measure(owner, 16, "d7")
-            room = x0 + cw - 14 - count_w - 16 - ox - measure(" / ", 14, "m4")
-            chip.append(d.text(" / " + fit(repo, 14, "m4", room), ox, cy + 5, 14, "m4", MUTED))
-        chip.append(d.text(str(count), x0 + cw - 14, cy + 5.5, 16, "m7", f"url(#{ember})", anchor="end"))
-        d.add(f'<g class="rise" style="animation-delay:{n(delay)}s">{"".join(chip)}</g>')
-        # branch into the trunk
-        d.add(f'<path class="draw" pathLength="1" d="{path}" fill="none" stroke="{EMBER2}" '
-              f'stroke-opacity=".5" stroke-width="2" style="animation-delay:{n(delay + .2)}s"/>',
-              f'<circle cx="{trunk}" cy="{cy + 36}" r="4" fill="{BG}" stroke="{EMBER2}" stroke-width="2"/>')
-        # commits travelling down the branch, more of them for busier repos
-        dots = min(3, 1 + count // 5)
-        dur = 3.6 + (i % 3) * 0.5
-        for k in range(dots):
-            begin = 1.6 + i * 0.37 + k * dur / dots
-            d.add(f'<circle r="4.5" fill="{EMBER3}" opacity="0">'
-                  f'<animateMotion dur="{n(dur)}s" begin="{n(begin)}s" repeatCount="indefinite" '
-                  f'path="{path} V{tile_y}" calcMode="linear"/>'
-                  f'<animate attributeName="opacity" dur="{n(dur)}s" begin="{n(begin)}s" '
-                  f'repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.08;.9;1"/></circle>')
-
-    # -- bottom: numbers ---------------------------------------------------
     tiles = [
-        (str(lc["rating"]), f"LEETCODE {lc['badge'].upper()} · TOP {lc['top']}%", TEXT),
-        (str(cf["rating"]), f"CODEFORCES {cf['rank'].upper()}", TEXT),
-        ("1000+", "DSA PROBLEMS SOLVED", TEXT),
-        (str(up["merged"]), "PRS MERGED UPSTREAM", f"url(#{ember})"),
+        (str(lc["rating"]), f"LEETCODE {lc['badge'].upper()} · TOP {lc['top']}%"),
+        (str(cf["rating"]), f"CODEFORCES {cf['rank'].upper()}"),
+        ("1000+", "PROBLEMS SOLVED"),
     ]
-    tw, gap = 252, 16
-    for i, (value, label, fill) in enumerate(tiles):
+    gap, top = 16, 198
+    tw = (W - 2 * X - gap * (len(tiles) - 1)) / len(tiles)
+    for i, (value, label) in enumerate(tiles):
         tx = X + i * (tw + gap)
-        hot = i == len(tiles) - 1
-        d.add(f'<g class="rise" style="animation-delay:{n(.7 + i * .1)}s">'
-              f'<rect x="{tx}" y="{tile_y}" width="{tw}" height="104" rx="18" fill="{PANEL}" '
-              f'stroke="{f"url(#{ember})" if hot else BORDER}" stroke-width="{1.5 if hot else 1}"/>',
-              d.odometer(value, tx + 24, tile_y + 58, 48, "d7", fill, delay=1.0 + i * 0.12, track=-1),
-              d.label(label, tx + 24, tile_y + 85, 13.5, tw - 44),
+        d.add(f'<g class="rise" style="animation-delay:{n(.3 + i * .1)}s">'
+              f'<rect x="{n(tx)}" y="{top}" width="{n(tw)}" height="100" rx="18" fill="{PANEL}" stroke="{BORDER}"/>',
+              d.odometer(value, tx + 26, top + 54, 44, "d7", TEXT, delay=.6 + i * .12, track=-1),
+              d.label(label, tx + 26, top + 80, 13.5, tw - 52),
               "</g>")
-    d.add(f'<circle cx="{trunk}" cy="{tile_y}" r="6.5" fill="{EMBER2}"/>'
-          f'<circle class="ping" cx="{trunk}" cy="{tile_y}" r="6.5" fill="{EMBER2}"/>')
     return d.render()
 
 
@@ -462,7 +382,7 @@ def stats(data):
 # --------------------------------------------------------------------------
 def everything(data):
     out = {
-        "hero.svg": hero(data),
+        "intro.svg": intro(data),
         "agentflow.svg": agentflow(data),
         "stats.svg": stats(data),
         "footer.svg": footer(data),

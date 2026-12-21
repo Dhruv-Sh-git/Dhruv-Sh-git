@@ -3,9 +3,11 @@
   .github/scripts/build.py, which runs every 6 hours. Edit the scripts, not the SVGs.
 -->
 
-<a href="https://dhruv-sh-git.github.io/">
-  <img src="assets/hero.svg" width="100%" alt="Dhruv Shaswat, full-stack and AI systems engineer. Pull requests merged into Apache Iceberg, Kubernetes SIGs, Microsoft Agent Framework, NVIDIA NeMo Relay, Hugging Face Hub, Comet Opik and AWS Powertools. LeetCode Knight, Codeforces Specialist." />
-</a>
+<img src="assets/intro.svg" width="100%" alt="I'm an ECE undergrad at BIT Mesra, class of 2027, and I work on backend and AI-agent systems. LeetCode Knight, Codeforces Specialist, 1000+ problems solved." />
+
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=dhruv-sh-git&base=0&label=PROFILE+VIEWS&color=FF8A2A&style=for-the-badge" height="28" alt="Profile views" />
+</p>
 
 <p align="center">
   <a href="https://dhruv-sh-git.github.io/"><img src="assets/btn-portfolio.svg" height="40" alt="Portfolio" /></a>
@@ -16,17 +18,24 @@
   <a href="https://codeforces.com/profile/Dr3w"><img src="assets/btn-codeforces.svg" height="40" alt="Codeforces" /></a>
 </p>
 
-I'm an ECE undergrad at BIT Mesra, class of 2027, and I work on backend and AI-agent systems.
-
 ### Open source
 
 <!-- OSS:START -->
-<b>37 pull requests merged</b> into <a href="https://github.com/apache/iceberg-python/pulls?q=is%3Apr+author%3ADhruv-Sh-git">apache/iceberg-python</a>&nbsp;(12), <a href="https://github.com/kubernetes-sigs/inference-perf/pulls?q=is%3Apr+author%3ADhruv-Sh-git">kubernetes-sigs/inference-perf</a>&nbsp;(8), <a href="https://github.com/microsoft/agent-framework/pulls?q=is%3Apr+author%3ADhruv-Sh-git">microsoft/agent-framework</a>&nbsp;(7), <a href="https://github.com/NVIDIA/NeMo-Relay/pulls?q=is%3Apr+author%3ADhruv-Sh-git">NVIDIA/NeMo-Relay</a>&nbsp;(7), <a href="https://github.com/huggingface/huggingface_hub/pulls?q=is%3Apr+author%3ADhruv-Sh-git">huggingface/huggingface_hub</a>&nbsp;(1), <a href="https://github.com/comet-ml/opik/pulls?q=is%3Apr+author%3ADhruv-Sh-git">comet-ml/opik</a>&nbsp;(1), <a href="https://github.com/aws-powertools/powertools-lambda-typescript/pulls?q=is%3Apr+author%3ADhruv-Sh-git">aws-powertools/powertools-lambda-typescript</a>&nbsp;(1).
+<table>
+  <tr><th align="left">Project</th><th>Merged</th><th align="left">Latest merge</th><th></th></tr>
+  <tr><td><img src="https://github.com/apache.png?size=40" width="20" height="20" alt="" align="top" /> <a href="https://github.com/apache/iceberg-python/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><b>apache</b>/iceberg-python</a></td><td align="center"><b>12</b></td><td><a href="https://github.com/apache/iceberg-python/pull/4907">#4907</a> Core: Find gzip metadata files from a numeric version hint</td><td><sub>Dec&nbsp;20</sub></td></tr>
+  <tr><td><img src="https://github.com/kubernetes-sigs.png?size=40" width="20" height="20" alt="" align="top" /> <a href="https://github.com/kubernetes-sigs/inference-perf/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><b>kubernetes-sigs</b>/inference-perf</a></td><td align="center"><b>8</b></td><td><a href="https://github.com/kubernetes-sigs/inference-perf/pull/1253">#1253</a> fix: skip configured-stage validation for load sweeps (#1252)</td><td><sub>Dec&nbsp;20</sub></td></tr>
+  <tr><td><img src="https://github.com/microsoft.png?size=40" width="20" height="20" alt="" align="top" /> <a href="https://github.com/microsoft/agent-framework/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><b>microsoft</b>/agent-framework</a></td><td align="center"><b>7</b></td><td><a href="https://github.com/microsoft/agent-framework/pull/10198">#10198</a> fix(python:ag-ui,core): preserve server error codes in AG-UI RU…</td><td><sub>Dec&nbsp;16</sub></td></tr>
+  <tr><td><img src="https://github.com/NVIDIA.png?size=40" width="20" height="20" alt="" align="top" /> <a href="https://github.com/NVIDIA/NeMo-Relay/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><b>NVIDIA</b>/NeMo-Relay</a></td><td align="center"><b>7</b></td><td><a href="https://github.com/NVIDIA/NeMo-Relay/pull/2179">#2179</a> fix(codecs): map Anthropic model_context_window_exceeded to len…</td><td><sub>Dec&nbsp;19</sub></td></tr>
+  <tr><td><img src="https://github.com/huggingface.png?size=40" width="20" height="20" alt="" align="top" /> <a href="https://github.com/huggingface/huggingface_hub/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><b>huggingface</b>/huggingface_hub</a></td><td align="center"><b>1</b></td><td><a href="https://github.com/huggingface/huggingface_hub/pull/5641">#5641</a> Don't warn on repo folders holding only marker folders</td><td><sub>Dec&nbsp;21</sub></td></tr>
+  <tr><td><img src="https://github.com/comet-ml.png?size=40" width="20" height="20" alt="" align="top" /> <a href="https://github.com/comet-ml/opik/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><b>comet-ml</b>/opik</a></td><td align="center"><b>1</b></td><td><a href="https://github.com/comet-ml/opik/pull/10416">#10416</a> feat: preview CSV attachments as a table</td><td><sub>Dec&nbsp;21</sub></td></tr>
+  <tr><td><img src="https://github.com/aws-powertools.png?size=40" width="20" height="20" alt="" align="top" /> <a href="https://github.com/aws-powertools/powertools-lambda-typescript/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><b>aws-powertools</b>/powertools-lambda-typescript</a></td><td align="center"><b>1</b></td><td><a href="https://github.com/aws-powertools/powertools-lambda-typescript/pull/6091">#6091</a> fix(commons): report missing required number and boolean env va…</td><td><sub>Dec&nbsp;18</sub></td></tr>
+</table>
 
-40 more are in review, in <a href="https://github.com/openclaw/openclaw/pulls?q=is%3Apr+author%3ADhruv-Sh-git">openclaw/openclaw</a>, <a href="https://github.com/kubernetes/kubernetes/pulls?q=is%3Apr+author%3ADhruv-Sh-git">kubernetes/kubernetes</a>, <a href="https://github.com/apache/airflow/pulls?q=is%3Apr+author%3ADhruv-Sh-git">apache/airflow</a>, <a href="https://github.com/Automattic/mongoose/pulls?q=is%3Apr+author%3ADhruv-Sh-git">Automattic/mongoose</a>, <a href="https://github.com/jaegertracing/jaeger/pulls?q=is%3Apr+author%3ADhruv-Sh-git">jaegertracing/jaeger</a>, <a href="https://github.com/NVIDIA/NemoClaw/pulls?q=is%3Apr+author%3ADhruv-Sh-git">NVIDIA/NemoClaw</a> and others.
+<sub><b>40 more in review</b>, including <a href="https://github.com/openclaw/openclaw/pulls?q=is%3Apr+author%3ADhruv-Sh-git">openclaw/openclaw</a>, <a href="https://github.com/kubernetes/kubernetes/pulls?q=is%3Apr+author%3ADhruv-Sh-git">kubernetes/kubernetes</a>, <a href="https://github.com/apache/airflow/pulls?q=is%3Apr+author%3ADhruv-Sh-git">apache/airflow</a>, <a href="https://github.com/Automattic/mongoose/pulls?q=is%3Apr+author%3ADhruv-Sh-git">Automattic/mongoose</a>, <a href="https://github.com/jaegertracing/jaeger/pulls?q=is%3Apr+author%3ADhruv-Sh-git">jaegertracing/jaeger</a>, <a href="https://github.com/NVIDIA/NemoClaw/pulls?q=is%3Apr+author%3ADhruv-Sh-git">NVIDIA/NemoClaw</a> and 13 other projects.</sub>
 
 <details>
-<summary>All 26 repositories</summary>
+<summary><b>Full ledger</b> · 26 repositories</summary>
 <br>
 
 <table>
