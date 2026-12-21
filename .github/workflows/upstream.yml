@@ -1,32 +1,44 @@
-name: Sync open source contributions
+name: Rebuild profile
 
 on:
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/scripts/**"
+      - ".github/fonts/**"
+      - ".github/workflows/upstream.yml"
 
 permissions:
   contents: write
 
+concurrency:
+  group: rebuild-profile
+  cancel-in-progress: false
+
 jobs:
-  sync:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Rebuild the Open Source Contributions section
-        run: python .github/scripts/upstream.py
+      - run: pip install fonttools==4.53.1
+      - name: Rebuild the artwork and the live parts of the README
+        run: python .github/scripts/build.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Commit if it changed
+      - name: Commit if anything changed
         run: |
-          if git diff --quiet README.md; then
+          git add README.md assets .github/scripts/last_good.json
+          if git diff --cached --quiet; then
             echo "No change."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git commit -am "chore: sync open source contributions"
+          git commit -m "chore: sync profile with live data"
           git push
