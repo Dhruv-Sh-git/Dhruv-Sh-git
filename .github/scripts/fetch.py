@@ -6,6 +6,8 @@ import os
 import re
 import urllib.parse
 import urllib.request
+from collections import defaultdict
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 USER = os.environ.get("UPSTREAM_USER", "Dhruv-Sh-git")
@@ -82,17 +84,56 @@ def codeforces():
     return {"rating": int(user["rating"]), "rank": user["rank"].title()}
 
 
-def leetcode():
-    query = ("query($u:String!){userContestRanking(username:$u){rating topPercentage badge{name}}"
-             "matchedUser(username:$u){submitStats{acSubmissionNum{difficulty count}}}}")
-    body = json.dumps({"query": query, "variables": {"u": LEETCODE}}).encode()
+def _leetcode(query, variables):
+    body = json.dumps({"query": query, "variables": variables}).encode()
     with _open("https://leetcode.com/graphql", data=body,
                headers={"Content-Type": "application/json", "Referer": "https://leetcode.com"}) as resp:
-        data = json.load(resp)["data"]
+        return json.load(resp)["data"]
+
+
+def leetcode():
+    data = _leetcode(
+        "query($u:String!){userContestRanking(username:$u){rating topPercentage badge{name}}"
+        "matchedUser(username:$u){submitStats{acSubmissionNum{difficulty count}}}}", {"u": LEETCODE})
     rank = data["userContestRanking"]
     solved = {r["difficulty"]: r["count"] for r in data["matchedUser"]["submitStats"]["acSubmissionNum"]}
+    # Submissions per day for the last 53 weeks, as {"YYYY-MM-DD": count}.
+    today = datetime.now(timezone.utc).date()
+    first = today - timedelta(days=370)
+    days = {}
+    for year in sorted({first.year, today.year}):
+        cal = _leetcode("query($u:String!,$y:Int){matchedUser(username:$u){userCalendar(year:$y)"
+                        "{submissionCalendar}}}", {"u": LEETCODE, "y": year})
+        for ts, count in json.loads(cal["matchedUser"]["userCalendar"]["submissionCalendar"]).items():
+            day = datetime.fromtimestamp(int(ts), timezone.utc).date()
+            if first <= day <= today:
+                days[day.isoformat()] = count
     return {"rating": round(rank["rating"]), "top": round(rank["topPercentage"], 1),
-            "badge": (rank.get("badge") or {}).get("name") or "", "solved": solved.get("All", 0)}
+            "badge": (rank.get("badge") or {}).get("name") or "", "solved": solved.get("All", 0),
+            "easy": solved.get("Easy", 0), "medium": solved.get("Medium", 0), "hard": solved.get("Hard", 0),
+            "days": dict(sorted(days.items()))}
+
+
+# Markup, config and notebook output say little about what the code is written in.
+HIDDEN_LANGUAGES = {"HTML", "CSS", "Batchfile", "Makefile", "Nix", "kvlang", "Jupyter Notebook",
+                    "Dockerfile", "Shell", "MDX", "SCSS", "PowerShell", "Procfile"}
+
+
+def languages(top=6):
+    """Share per language across the user's own repos, weighing size and repo count equally."""
+    size, count = defaultdict(int), defaultdict(int)
+    repos = github(f"https://api.github.com/users/{USER}/repos?type=owner&per_page=100")
+    for repo in repos:
+        if repo["fork"]:
+            continue
+        for name, nbytes in github(repo["languages_url"]).items():
+            if name not in HIDDEN_LANGUAGES:
+                size[name] += nbytes
+                count[name] += 1
+    score = {name: (size[name] * count[name]) ** 0.5 for name in size}
+    best = sorted(score, key=lambda k: (-score[k], k))[:top]
+    total = sum(score[k] for k in best) or 1
+    return [[k, round(100 * score[k] / total, 1)] for k in best]
 
 
 def contests():
@@ -119,5 +160,6 @@ def collect():
         "people": people,
         "avatars": {o: avatar(o) for o in sorted(merged_owners)},
         "stars": {r: github(f"https://api.github.com/repos/{r}")["stargazers_count"] for r in repos},
+        "languages": languages(),
         **contests(),
     }

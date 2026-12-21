@@ -1,6 +1,8 @@
 """The profile artwork. Each function returns one SVG document as a string."""
 
+import math
 from collections import defaultdict
+from datetime import datetime, timedelta, timezone
 
 from kit import (BG, BORDER, EMBER1, EMBER2, EMBER3, FAINT, GREEN, MUTED, PANEL, PANEL2, SOFT, TEXT,
                  Doc, elbow, fit, measure, n, typed, wrap)
@@ -50,9 +52,8 @@ def hero(data):
           f'{d.text("Full-stack & AI systems engineer", X, 388, 30, "d5", SOFT)}</g>')
     phrases = [
         f"{up['merged']} pull requests merged upstream",
-        "multi-agent backends, shipped on AWS",
+        f"{up['open']} more in review",
         f"LeetCode {lc['badge']} · Codeforces {cf['rank']}",
-        "work in silence. let outcomes talk.",
     ]
     d.add(f'<g class="fade" style="animation-delay:.6s">'
           f'<path d="M{X} 431 l9 8 l-9 8" fill="none" stroke="{EMBER2}" stroke-width="3" '
@@ -147,22 +148,6 @@ def hero(data):
 
 
 # --------------------------------------------------------------------------
-# section headers
-# --------------------------------------------------------------------------
-def section(index, title, note):
-    d = Doc(W, 92, f"{title}. {note}")
-    d.backdrop(glow=(0.02, 0.5), radius=22, grid=False, glow_strength=0.22)
-    line = d.ember((40, 0, 420, 0))
-    d.add(f'<g class="rise">{d.text(index, 40, 57, 17, "m7", EMBER2, track=1)}',
-          d.text(title, 84, 59, 31, "d7", TEXT, track=-0.4), "</g>",
-          f'<g class="fade" style="animation-delay:.3s">'
-          f'{d.label(note, W - 40, 56, 14, 560, fill=MUTED, track=1.2, anchor="end")}</g>',
-          f'<path class="draw" pathLength="1" d="M40 91 H420" stroke="url(#{line})" stroke-width="2.5" '
-          f'stroke-linecap="round" fill="none" style="animation-delay:.2s"/>')
-    return d.render()
-
-
-# --------------------------------------------------------------------------
 # AgentflowAI architecture
 # --------------------------------------------------------------------------
 def _node(d, x, cy, w, h, title, sub, hot=False, delay=0.0):
@@ -183,11 +168,10 @@ def agentflow(data):
                     "MongoDB, Qdrant, S3 and Razorpay.")
     d.backdrop(glow=(0.1, 0.0), glow_strength=0.2)
     X = 64
-    d.add(f'<g class="rise">{d.text("FLAGSHIP BUILD", X, 66, 13, "m7", EMBER2, track=2.6)}',
-          d.text("AgentflowAI", X, 116, 48, "d7", TEXT, track=-1),
+    d.add(f'<g class="rise">{d.text("AgentflowAI", X, 110, 48, "d7", TEXT, track=-1)}',
           d.text("A multi-agent AI platform, split into microservices and deployed on AWS ECS Fargate.",
-                 X, 152, 20, "d5", SOFT), "</g>")
-    link, lw = d.chip("view the repo  ↗", 0, 0, 14.5, "m7", TEXT, PANEL2, EMBER2, pad=18, h=40)
+                 X, 148, 20, "d5", SOFT), "</g>")
+    link, lw = d.chip("repo  ↗", 0, 0, 14.5, "m7", TEXT, PANEL2, EMBER2, pad=18, h=40)
     d.add(f'<g class="fade" transform="translate({n(W - X - lw)} 52)">{link}</g>')
 
     mid = 414
@@ -246,13 +230,6 @@ def agentflow(data):
               f'<animate attributeName="opacity" dur="{dur}s" begin="{n(begin)}s" repeatCount="indefinite" '
               f'values="0;1;1;0" keyTimes="0;.06;.92;1"/></circle>')
 
-    note = ["Every service ships as its own", "container from ECR and scales", "on its own behind one gateway."]
-    d.add(f'<g class="fade" style="animation-delay:.8s">'
-          f'<path d="M{X} 496 V564" stroke="{EMBER2}" stroke-width="2" stroke-linecap="round"/>')
-    for i, line in enumerate(note):
-        d.add(d.text(line, X + 16, 510 + i * 24, 16, "d5", MUTED))
-    d.add("</g>")
-
     # agents and model providers
     y = 632
     d.add(f'<g class="rise" style="animation-delay:.9s">', d.text("AGENTS", X, y + 20, 12.5, "m7", MUTED, track=2.2))
@@ -288,22 +265,6 @@ def _motif_pipeline(d, x, y):
     return "".join(out)
 
 
-def _motif_editor(d, x, y):
-    """A small editor typing out a solution."""
-    d.css.append("@keyframes type{0%{transform:scaleX(0)}12%,88%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}"
-                 ".ln{transform-box:fill-box;transform-origin:left center;animation:type 6s ease-out infinite both}")
-    out = [f'<rect x="{x}" y="{y}" width="160" height="168" rx="12" fill="{PANEL}" stroke="{BORDER}"/>',
-           f'<path d="M{x} {y + 28} H{x + 160}" stroke="{BORDER}"/>']
-    for i, c in enumerate((EMBER1, EMBER3, GREEN)):
-        out.append(f'<circle cx="{x + 16 + i * 14}" cy="{y + 14}" r="4" fill="{c}" fill-opacity=".85"/>')
-    lines = [(0, 62, EMBER2), (14, 96, SOFT), (28, 70, MUTED), (28, 104, MUTED), (14, 52, SOFT),
-             (0, 34, EMBER2), (0, 84, GREEN)]
-    for i, (indent, w, color) in enumerate(lines):
-        out.append(f'<rect class="ln" x="{x + 16 + indent}" y="{y + 44 + i * 17}" width="{w}" height="7" '
-                   f'rx="3.5" fill="{color}" fill-opacity=".8" style="animation-delay:{n(i * .42)}s"/>')
-    return "".join(out)
-
-
 def _motif_eye(d, x, y):
     """An eye that keeps watching."""
     d.css.append("@keyframes look{0%,100%{transform:translateX(-20px)}50%{transform:translateX(20px)}}"
@@ -322,22 +283,6 @@ def _motif_eye(d, x, y):
             + d.text("PRESENT", cx - 40, y + 169, 12.5, "m7", MUTED, track=2))
 
 
-def _motif_sonar(d, x, y):
-    """A sensor pinging outward until it finds something."""
-    d.css.append("@keyframes wave{0%{opacity:0}25%{opacity:.9}100%{opacity:0}}")
-    ox, oy = x + 8, y + 160
-    out = [f'<circle cx="{ox}" cy="{oy}" r="6" fill="{EMBER2}"/>']
-    for i, r in enumerate((44, 78, 112, 146)):
-        out.append(f'<path d="M{ox + r} {oy} A{r} {r} 0 0 0 {ox} {oy - r}" fill="none" stroke="{EMBER2}" '
-                   f'stroke-width="2" stroke-linecap="round" opacity="{n(.75 - i * .15)}" '
-                   f'style="animation:wave 2.4s ease-out {n(i * .32)}s infinite"/>')
-    bx, by = ox + 96, oy - 86
-    out.append(f'<circle cx="{bx}" cy="{by}" r="7" fill="{EMBER3}"/>'
-               f'<circle class="ping" cx="{bx}" cy="{by}" r="7" fill="{EMBER3}" style="animation-delay:1.1s"/>'
-               + d.text("elephant · 0.93", bx - 38, by - 18, 12.5, "m4", SOFT))
-    return "".join(out)
-
-
 PROJECTS = [
     {
         "file": "card-cortexa.svg", "url": "https://github.com/Dhruv-Sh-git/CORTEXA",
@@ -347,25 +292,11 @@ PROJECTS = [
         "chips": ["LangGraph", "FastAPI", "Qdrant", "Postgres", "Next.js"],
     },
     {
-        "file": "card-interview.svg", "url": "https://github.com/Dhruv-Sh-git/Interview-AI",
-        "kicker": "AI INTERVIEWER", "name": "Interview AI", "motif": _motif_editor,
-        "body": "Runs DSA and system-design interviews: questions built from the résumé, "
-                "a live code workspace, a scored report.",
-        "chips": ["Next.js", "TypeScript", "Tailwind"],
-    },
-    {
         "file": "card-afk.svg", "url": "https://github.com/Dhruv-Sh-git/Hackaway_AFK_Guardian",
         "kicker": "1ST PLACE · HACKAWAY 2025", "name": "AFK Guardian", "motif": _motif_eye,
         "body": "Real-time presence tracking from eye, voice and input signals, with a live "
                 "dashboard. Built in a 16-hour hackathon.",
         "chips": ["React", "Flask", "MediaPipe", "Python"],
-    },
-    {
-        "file": "card-farm.svg", "url": "https://github.com/Dhruv-Sh-git/Farm-Automation",
-        "kicker": "EDGE AI · RASPBERRY PI", "name": "Farm Guard", "motif": _motif_sonar,
-        "body": "An ultrasonic sensor wakes the camera, YOLO names the animal, and a matching "
-                "deterrent sound plays. All on a Pi 4.",
-        "chips": ["Python", "YOLOv5", "OpenCV", "Raspberry Pi"],
     },
 ]
 
@@ -389,38 +320,6 @@ def card(p):
     d.add("</g>",
           f'<path d="M{CW - 58} {CH - 44} l12 -12 m-9 0 h9 v9" fill="none" stroke="{EMBER2}" stroke-width="2.4" '
           f'stroke-linecap="round" stroke-linejoin="round"/>')
-    return d.render()
-
-
-# --------------------------------------------------------------------------
-# toolbox
-# --------------------------------------------------------------------------
-TOOLBOX = [
-    ("LANGUAGES", ["C++", "Python", "TypeScript", "JavaScript", "Go", "SQL"]),
-    ("BACKEND + AI", ["Node.js", "Express", "FastAPI", "LangGraph", "LangChain", "RAG", "Qdrant"]),
-    ("FRONTEND", ["React", "Next.js", "Redux", "Tailwind CSS"]),
-    ("CLOUD + DATA", ["AWS ECS", "ECR", "S3", "Docker", "Redis", "PostgreSQL", "MongoDB"]),
-]
-
-
-def toolbox(data):
-    row = 66
-    d = Doc(W, 60 + row * len(TOOLBOX) + 6, "Toolbox. " + ". ".join(
-        f"{k.title()}: {', '.join(v)}" for k, v in TOOLBOX) + ".")
-    d.backdrop(glow=(0.5, 1.1), glow_strength=0.16)
-    for r, (label, items) in enumerate(TOOLBOX):
-        y = 40 + r * row
-        d.add(f'<g class="rise" style="animation-delay:{n(r * .12)}s">',
-              d.text(label, 56, y + 28, 13, "m7", MUTED, track=2.2))
-        if r:
-            d.add(f'<path d="M56 {y - 11} H{W - 56}" stroke="{BORDER}"/>')
-        cx = 250
-        for i, name in enumerate(items):
-            svg, w = d.chip(name, cx, y, 17, "d5", TEXT, PANEL2, EMBER2 if (r, i) in ((0, 0), (1, 3), (3, 0)) else BORDER,
-                            pad=18, h=44)
-            d.add(svg)
-            cx += w + 10
-        d.add("</g>")
     return d.render()
 
 
@@ -457,34 +356,115 @@ def button(label, primary):
 
 
 def footer(data):
-    d = Doc(W, 190, "Work in silence. Think in depth. Let outcomes talk.")
+    d = Doc(W, 150, "Work in silence. Think in depth. Let outcomes talk.")
     d.backdrop(glow=(0.5, 1.25), glow_strength=0.3)
     parts = ["Work in silence.", "Think in depth.", "Let outcomes talk."]
     size, gap = 40, 18
     widths = [measure(p, size, "d7", -0.8) for p in parts]
     x = (W - sum(widths) - gap * (len(parts) - 1)) / 2
     for i, (p, w) in enumerate(zip(parts, widths)):
-        body = d.ember_text(p, x, 98, size, "d7", track=-0.8) if i == 2 else d.text(p, x, 98, size, "d7", TEXT, track=-0.8)
+        body = d.ember_text(p, x, 89, size, "d7", track=-0.8) if i == 2 else d.text(p, x, 89, size, "d7", TEXT, track=-0.8)
         d.add(f'<g class="rise" style="animation-delay:{n(.15 + i * .45)}s">{body}</g>')
         x += w + gap
-    d.add(f'<g class="fade" style="animation-delay:1.6s">',
-          d.text("THIS PAGE REBUILDS ITSELF FROM LIVE DATA EVERY 6 HOURS", W / 2, 146, 12.5, "m4", FAINT,
-                 anchor="middle", track=2.4), "</g>")
+    return d.render()
+
+
+# --------------------------------------------------------------------------
+# LeetCode heatmap and languages
+# --------------------------------------------------------------------------
+def _streak(days, first, last):
+    best = run = 0
+    day = first
+    while day <= last:
+        run = run + 1 if days.get(day.isoformat()) else 0
+        best = max(best, run)
+        day += timedelta(days=1)
+    return best
+
+
+def stats(data):
+    lc, langs = data["leetcode"], data["languages"]
+    days = lc["days"]
+    last = datetime.now(timezone.utc).date()
+    last += timedelta(days=(5 - last.weekday()) % 7)                 # run to the end of that week (Saturday)
+    first = last - timedelta(days=53 * 7 - 1)                        # a Sunday, 53 weeks back
+    active = sum(1 for k, v in days.items() if v and first.isoformat() <= k)
+    d = Doc(W, 318, f"LeetCode: {lc['solved']} problems solved, {active} active days in the last year. "
+                    "Languages behind the logic: " + ", ".join(f"{k} {v:.0f}%" for k, v in langs) + ".")
+    d.backdrop(glow=(0.5, 1.2), glow_strength=0.16)
+    X, split = 56, 842
+
+    # -- LeetCode ----------------------------------------------------------
+    right = split - 34
+    solved = f"{lc['solved']} solved"
+    d.add(f'<g class="rise">{d.text("LeetCode", X, 76, 28, "d7", TEXT, track=-0.4)}',
+          d.text(f"{lc['badge']} · {lc['rating']}", right, 74, 16, "m7", EMBER2, anchor="end"),
+          d.text(solved, X, 112, 15.5, "m7", SOFT),
+          d.text(f"{lc['easy']} easy · {lc['medium']} medium · {lc['hard']} hard",
+                 X + measure(solved, 15.5, "m7") + 18, 112, 15.5, "m4", MUTED),
+          d.text(f"{active} active days · best streak {_streak(days, first, last)}", right, 112, 15.5, "m4",
+                 MUTED, anchor="end"), "</g>")
+    pitch = (right - X) / 53
+    cell, top = pitch - 2.6, 140
+    month = None
+    for w in range(53):
+        col = []
+        for r in range(7):
+            day = first + timedelta(days=w * 7 + r)
+            count = days.get(day.isoformat(), 0)
+            if count == 0:
+                fill = f'fill="{PANEL2}"'
+            elif count < 3:
+                fill = f'fill="{EMBER1}" fill-opacity=".5"'
+            elif count < 6:
+                fill = f'fill="{EMBER2}" fill-opacity=".8"'
+            elif count < 10:
+                fill = f'fill="{EMBER2}"'
+            else:
+                fill = f'fill="{EMBER3}"'
+            col.append(f'<rect x="{n(X + w * pitch)}" y="{n(top + r * pitch)}" width="{n(cell)}" '
+                       f'height="{n(cell)}" rx="2.6" {fill}/>')
+        d.add(f'<g class="fade" style="animation-delay:{n(.15 + w * .014)}s">{"".join(col)}</g>')
+        start = first + timedelta(days=w * 7)
+        if start.month != month and start.day <= 7 and w < 51:
+            d.add(d.text(start.strftime("%b"), X + w * pitch, top + 7 * pitch + 20, 13, "m4", MUTED))
+        month = start.month
+
+    # -- languages ---------------------------------------------------------
+    d.add(f'<path d="M{split} 52 V{d.h - 52}" stroke="{BORDER}"/>')
+    lx = split + 34
+    title = "Languages behind the logic"
+    size = 21
+    while measure(title, size, "d7", -0.3) > W - 56 - lx:
+        size -= 0.5
+    d.add(f'<g class="rise" style="animation-delay:.1s">{d.text(title, lx, 76, size, "d7", TEXT, track=-0.3)}</g>')
+    colors = [EMBER1, EMBER2, EMBER3, TEXT, MUTED, FAINT]
+    cx, cy, r = lx + 50, 196, 41
+    circ = 2 * math.pi * r
+    total = sum(v for _, v in langs) or 1
+    at = 0.0
+    d.add(f'<g class="fade" style="animation-delay:.3s"><g transform="rotate(-90 {cx} {cy})">')
+    for (name, share), color in zip(langs, colors):
+        length = circ * share / total
+        d.add(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{color}" stroke-width="18" '
+              f'stroke-dasharray="{n(max(length - 2.5, 0.5))} {n(circ)}" stroke-dashoffset="{n(-at)}"/>')
+        at += length
+    d.add("</g></g>")
+    for i, ((name, share), color) in enumerate(zip(langs, colors)):
+        y = 138 + i * 24
+        d.add(f'<g class="rise" style="animation-delay:{n(.3 + i * .07)}s">'
+              f'<rect x="{lx + 122}" y="{y - 9}" width="10" height="10" rx="3" fill="{color}"/>',
+              d.text(name, lx + 140, y, 14.5, "m4", SOFT),
+              d.text(f"{100 * share / total:.0f}%", W - 56, y, 14.5, "m7", TEXT, anchor="end"), "</g>")
     return d.render()
 
 
 # --------------------------------------------------------------------------
 def everything(data):
-    up = upstream(data)
     out = {
         "hero.svg": hero(data),
-        "head-oss.svg": section("01", "Open source", f"{up['merged']} merged · {up['open']} in review · "
-                                                     f"{len(up['repos'])} repos"),
-        "head-builds.svg": section("02", "Things I’ve built", "systems, not tutorials"),
-        "head-record.svg": section("03", "Track record", "work · wins · contests"),
-        "head-toolbox.svg": section("04", "Toolbox", "what I reach for"),
         "agentflow.svg": agentflow(data),
-        "toolbox.svg": toolbox(data),
+        "stats.svg": stats(data),
         "footer.svg": footer(data),
     }
     for p in PROJECTS:

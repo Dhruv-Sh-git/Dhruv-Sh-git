@@ -16,30 +16,17 @@
   <a href="https://codeforces.com/profile/Dr3w"><img src="assets/btn-codeforces.svg" height="40" alt="Codeforces" /></a>
 </p>
 
-I'm an ECE undergrad at BIT Mesra, class of 2027, and I work on backend and AI-agent systems. Lately most of my code goes upstream: **<!--merged-->37<!--/merged--> pull requests merged** into Apache Iceberg, Kubernetes SIGs, Microsoft Agent Framework, NVIDIA NeMo Relay, Hugging Face Hub, Comet Opik and AWS Powertools, with <!--open-->40<!--/open--> more in review. Before that I interned at HireNeuron and built AgentflowAI, a multi-agent platform that runs as microservices on AWS.
+I'm an ECE undergrad at BIT Mesra, class of 2027, and I work on backend and AI-agent systems.
 
-<br>
-
-<img src="assets/head-oss.svg" width="100%" alt="01 · Open source" />
-
-Every row links to the pull requests themselves. The counts are pulled from GitHub every 6 hours.
+### Open source
 
 <!-- OSS:START -->
-<table>
-  <tr><th align="left">Project</th><th>Merged</th><th align="left">Latest merge</th><th></th></tr>
-  <tr><td><img src="https://github.com/apache.png?size=40" width="20" height="20" alt="" align="top" /> <a href="https://github.com/apache/iceberg-python/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><b>apache</b>/iceberg-python</a></td><td align="center"><b>12</b></td><td><a href="https://github.com/apache/iceberg-python/pull/4907">#4907</a> Core: Find gzip metadata files from a numeric version hint</td><td><sub>Dec&nbsp;20</sub></td></tr>
-  <tr><td><img src="https://github.com/kubernetes-sigs.png?size=40" width="20" height="20" alt="" align="top" /> <a href="https://github.com/kubernetes-sigs/inference-perf/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><b>kubernetes-sigs</b>/inference-perf</a></td><td align="center"><b>8</b></td><td><a href="https://github.com/kubernetes-sigs/inference-perf/pull/1253">#1253</a> fix: skip configured-stage validation for load sweeps (#1252)</td><td><sub>Dec&nbsp;20</sub></td></tr>
-  <tr><td><img src="https://github.com/microsoft.png?size=40" width="20" height="20" alt="" align="top" /> <a href="https://github.com/microsoft/agent-framework/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><b>microsoft</b>/agent-framework</a></td><td align="center"><b>7</b></td><td><a href="https://github.com/microsoft/agent-framework/pull/10198">#10198</a> fix(python:ag-ui,core): preserve server error codes in AG-UI RU…</td><td><sub>Dec&nbsp;16</sub></td></tr>
-  <tr><td><img src="https://github.com/NVIDIA.png?size=40" width="20" height="20" alt="" align="top" /> <a href="https://github.com/NVIDIA/NeMo-Relay/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><b>NVIDIA</b>/NeMo-Relay</a></td><td align="center"><b>7</b></td><td><a href="https://github.com/NVIDIA/NeMo-Relay/pull/2179">#2179</a> fix(codecs): map Anthropic model_context_window_exceeded to len…</td><td><sub>Dec&nbsp;19</sub></td></tr>
-  <tr><td><img src="https://github.com/huggingface.png?size=40" width="20" height="20" alt="" align="top" /> <a href="https://github.com/huggingface/huggingface_hub/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><b>huggingface</b>/huggingface_hub</a></td><td align="center"><b>1</b></td><td><a href="https://github.com/huggingface/huggingface_hub/pull/5641">#5641</a> Don't warn on repo folders holding only marker folders</td><td><sub>Dec&nbsp;21</sub></td></tr>
-  <tr><td><img src="https://github.com/comet-ml.png?size=40" width="20" height="20" alt="" align="top" /> <a href="https://github.com/comet-ml/opik/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><b>comet-ml</b>/opik</a></td><td align="center"><b>1</b></td><td><a href="https://github.com/comet-ml/opik/pull/10416">#10416</a> feat: preview CSV attachments as a table</td><td><sub>Dec&nbsp;21</sub></td></tr>
-  <tr><td><img src="https://github.com/aws-powertools.png?size=40" width="20" height="20" alt="" align="top" /> <a href="https://github.com/aws-powertools/powertools-lambda-typescript/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><b>aws-powertools</b>/powertools-lambda-typescript</a></td><td align="center"><b>1</b></td><td><a href="https://github.com/aws-powertools/powertools-lambda-typescript/pull/6091">#6091</a> fix(commons): report missing required number and boolean env va…</td><td><sub>Dec&nbsp;18</sub></td></tr>
-</table>
+<b>37 pull requests merged</b> into <a href="https://github.com/apache/iceberg-python/pulls?q=is%3Apr+author%3ADhruv-Sh-git">apache/iceberg-python</a>&nbsp;(12), <a href="https://github.com/kubernetes-sigs/inference-perf/pulls?q=is%3Apr+author%3ADhruv-Sh-git">kubernetes-sigs/inference-perf</a>&nbsp;(8), <a href="https://github.com/microsoft/agent-framework/pulls?q=is%3Apr+author%3ADhruv-Sh-git">microsoft/agent-framework</a>&nbsp;(7), <a href="https://github.com/NVIDIA/NeMo-Relay/pulls?q=is%3Apr+author%3ADhruv-Sh-git">NVIDIA/NeMo-Relay</a>&nbsp;(7), <a href="https://github.com/huggingface/huggingface_hub/pulls?q=is%3Apr+author%3ADhruv-Sh-git">huggingface/huggingface_hub</a>&nbsp;(1), <a href="https://github.com/comet-ml/opik/pulls?q=is%3Apr+author%3ADhruv-Sh-git">comet-ml/opik</a>&nbsp;(1), <a href="https://github.com/aws-powertools/powertools-lambda-typescript/pulls?q=is%3Apr+author%3ADhruv-Sh-git">aws-powertools/powertools-lambda-typescript</a>&nbsp;(1).
 
-<sub><b>40 more in review</b>, including <a href="https://github.com/openclaw/openclaw/pulls?q=is%3Apr+author%3ADhruv-Sh-git">openclaw/openclaw</a>, <a href="https://github.com/kubernetes/kubernetes/pulls?q=is%3Apr+author%3ADhruv-Sh-git">kubernetes/kubernetes</a>, <a href="https://github.com/apache/airflow/pulls?q=is%3Apr+author%3ADhruv-Sh-git">apache/airflow</a>, <a href="https://github.com/Automattic/mongoose/pulls?q=is%3Apr+author%3ADhruv-Sh-git">Automattic/mongoose</a>, <a href="https://github.com/jaegertracing/jaeger/pulls?q=is%3Apr+author%3ADhruv-Sh-git">jaegertracing/jaeger</a>, <a href="https://github.com/NVIDIA/NemoClaw/pulls?q=is%3Apr+author%3ADhruv-Sh-git">NVIDIA/NemoClaw</a> and 13 other projects.</sub>
+40 more are in review, in <a href="https://github.com/openclaw/openclaw/pulls?q=is%3Apr+author%3ADhruv-Sh-git">openclaw/openclaw</a>, <a href="https://github.com/kubernetes/kubernetes/pulls?q=is%3Apr+author%3ADhruv-Sh-git">kubernetes/kubernetes</a>, <a href="https://github.com/apache/airflow/pulls?q=is%3Apr+author%3ADhruv-Sh-git">apache/airflow</a>, <a href="https://github.com/Automattic/mongoose/pulls?q=is%3Apr+author%3ADhruv-Sh-git">Automattic/mongoose</a>, <a href="https://github.com/jaegertracing/jaeger/pulls?q=is%3Apr+author%3ADhruv-Sh-git">jaegertracing/jaeger</a>, <a href="https://github.com/NVIDIA/NemoClaw/pulls?q=is%3Apr+author%3ADhruv-Sh-git">NVIDIA/NemoClaw</a> and others.
 
 <details>
-<summary><b>Full ledger</b> · 26 repositories</summary>
+<summary>All 26 repositories</summary>
 <br>
 
 <table>
@@ -77,58 +64,26 @@ Every row links to the pull requests themselves. The counts are pulled from GitH
 </details>
 <!-- OSS:END -->
 
-<br>
-
-<img src="assets/head-builds.svg" width="100%" alt="02 · Things I've built" />
+### Projects
 
 <a href="https://github.com/Dhruv-Sh-git/AgentflowAI">
-  <img src="assets/agentflow.svg" width="100%" alt="AgentflowAI: a multi-agent AI platform split into microservices on AWS ECS Fargate. A React client talks through a load balancer to an API gateway, which routes to auth, chat, agent and billing services backed by Redis, MongoDB, Qdrant, Amazon S3 and Razorpay. Eight LangGraph agents: chat, coding, web search, PDF, PDF RAG, PPT, image and vision." />
+  <img src="assets/agentflow.svg" width="100%" alt="AgentflowAI: a multi-agent AI platform split into microservices on AWS ECS Fargate. A React client talks through a load balancer to an API gateway, which routes to auth, chat, agent and billing services backed by Redis, MongoDB, Qdrant, Amazon S3 and Razorpay." />
 </a>
 
 <p align="center">
   <a href="https://github.com/Dhruv-Sh-git/CORTEXA"><img src="assets/card-cortexa.svg" width="49.5%" alt="CORTEXA: an autonomous PM agent. Planner, research, analyzer and generator agents reason over your own documents. LangGraph, FastAPI, Qdrant, Postgres, Next.js." /></a>
-  <a href="https://github.com/Dhruv-Sh-git/Interview-AI"><img src="assets/card-interview.svg" width="49.5%" alt="Interview AI: runs DSA and system-design interviews with questions built from the résumé, a live code workspace and a scored report. Next.js, TypeScript, Tailwind." /></a>
-</p>
-<p align="center">
   <a href="https://github.com/Dhruv-Sh-git/Hackaway_AFK_Guardian"><img src="assets/card-afk.svg" width="49.5%" alt="AFK Guardian, 1st place at Hackaway 2025: real-time presence tracking from eye, voice and input signals with a live dashboard, built in a 16-hour hackathon. React, Flask, MediaPipe, Python." /></a>
-  <a href="https://github.com/Dhruv-Sh-git/Farm-Automation"><img src="assets/card-farm.svg" width="49.5%" alt="Farm Guard: an ultrasonic sensor wakes the camera, YOLO names the animal and a matching deterrent sound plays, all on a Raspberry Pi 4. Python, YOLOv5, OpenCV." /></a>
 </p>
 
-<br>
-
-<img src="assets/head-record.svg" width="100%" alt="03 · Track record" />
-
-<table>
-  <tr>
-    <td width="110" valign="top"><b>2026</b></td>
-    <td><b>Software Developer Intern · HireNeuron</b><br>Built 10+ React modules against 20+ REST APIs, shipped admin impersonation with role-based access control, and replaced manual refreshes with live sync across 15+ data tables.</td>
-  </tr>
-  <tr>
-    <td valign="top"><b>2025</b></td>
-    <td><b>1st place · Hackaway 2025</b><br><a href="https://github.com/Dhruv-Sh-git/Hackaway_AFK_Guardian">AFK Guardian</a>, a real-time productivity monitor, built in 16 hours.</td>
-  </tr>
-  <tr>
-    <td valign="top"><b>2025</b></td>
-    <td><b>Regional finalist · NXP AIM 2025</b><br>Top 50 teams in India in NXP's AI in Mobility competition.</td>
-  </tr>
-  <tr>
-    <td valign="top"><b>2024 – now</b></td>
-    <td><b>Web Master · <a href="https://robolution-bitm.vercel.app/">Robolution</a>, BIT Mesra</b><br>Lead a team of 10+ developers on the robotics club's site. Ran workshops and hackathons for 150+ students.</td>
-  </tr>
-  <tr>
-    <td valign="top"><b>Contests</b></td>
-    <td><b><a href="https://leetcode.com/u/dhruv-bit/">LeetCode</a> Knight · <!--lc-->1913<!--/lc--></b>, top <!--lctop-->4.4<!--/lctop-->%, rank 473 in Biweekly Contest 162<br><b><a href="https://codeforces.com/profile/Dr3w">Codeforces</a> Specialist · <!--cf-->1448<!--/cf--></b>, rank 926 in Round 1069<br>1,000+ problems solved across platforms</td>
-  </tr>
-</table>
-
-<br>
-
-<img src="assets/head-toolbox.svg" width="100%" alt="04 · Toolbox" />
-
-<img src="assets/toolbox.svg" width="100%" alt="Languages: C++, Python, TypeScript, JavaScript, Go, SQL. Backend and AI: Node.js, Express, FastAPI, LangGraph, LangChain, RAG, Qdrant. Frontend: React, Next.js, Redux, Tailwind CSS. Cloud and data: AWS ECS, ECR, S3, Docker, Redis, PostgreSQL, MongoDB." />
-
-<br>
-
-<a href="mailto:dhruvshaswat25@gmail.com">
-  <img src="assets/footer.svg" width="100%" alt="Work in silence. Think in depth. Let outcomes talk." />
+<a href="https://leetcode.com/u/dhruv-bit/">
+  <img src="assets/stats.svg" width="100%" alt="LeetCode activity over the last year, and the languages I write most." />
 </a>
+
+### Experience
+
+- **HireNeuron**, software developer intern, May to July 2026. React modules against 20+ REST APIs, admin impersonation with role-based access, live sync across 15+ data tables.
+- **Hackaway 2025**, 1st place with [AFK Guardian](https://github.com/Dhruv-Sh-git/Hackaway_AFK_Guardian), built in 16 hours.
+- **NXP AIM 2025**, regional finalist, top 50 teams in India.
+- **[Robolution](https://robolution-bitm.vercel.app/), BIT Mesra**, web master since 2024, leading a team of 10+ developers.
+
+<img src="assets/footer.svg" width="100%" alt="Work in silence. Think in depth. Let outcomes talk." />

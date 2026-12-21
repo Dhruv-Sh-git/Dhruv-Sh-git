@@ -30,7 +30,11 @@ def load():
 def main():
     data = load()
     ASSETS.mkdir(exist_ok=True)
-    for name, svg in art.everything(data).items():
+    images = art.everything(data)
+    for stale in ASSETS.glob("*.svg"):
+        if stale.name not in images:
+            stale.unlink()
+    for name, svg in images.items():
         (ASSETS / name).write_text(svg, encoding="utf-8", newline="\n")
         print(f"{name:24} {len(svg) / 1024:6.1f} KB")
     readme.update(ROOT / "README.md", data)
