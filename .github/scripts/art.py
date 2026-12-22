@@ -5,7 +5,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
 from kit import (BG, BORDER, EMBER1, EMBER2, EMBER3, FAINT, GREEN, MUTED, PANEL, PANEL2, SOFT, TEXT,
-                 Doc, elbow, fit, measure, n, typed, wrap)
+                 Doc, elbow, fit, measure, n, rrect, typed, wrap)
 
 W = 1200
 
@@ -34,32 +34,59 @@ INTRO = ("I’m an ECE undergrad at BIT Mesra, class of 2027,", "and I work on "
 
 
 def intro(data):
-    d = Doc(W, 204, f"{INTRO[0]} {INTRO[1]}{INTRO[2]}{INTRO[3]}")
+    up, lc, cf = upstream(data), data["leetcode"], data["codeforces"]
+    H = 262
+    d = Doc(W, H, f"{INTRO[0]} {INTRO[1]}{INTRO[2]}{INTRO[3]}")
     d.backdrop(glow=(0.82, 0.0), glow_strength=0.24)
     X, track = 56, -0.8
     size = 42
     while measure(INTRO[0], size, "d7", track) > W - 2 * X:
         size -= 0.5
-    y1, y2 = 92, 92 + size * 1.3
-    d.add(f'<g class="rise">{d.text(INTRO[0], X, y1, size, "d7", TEXT, track=track)}</g>',
-          f'<g class="rise" style="animation-delay:.15s">', d.text(INTRO[1], X, y2, size, "d7", TEXT, track=track))
+    y1, y2, y3 = 92, 92 + size * 1.3, 92 + size * 1.3 + 62
     x = X + measure(INTRO[1], size, "d7", track)
+    pw = measure(INTRO[2], size, "d7", track)
+    # the storm: one bolt lands on the ember phrase as the page loads, the rest keep rolling in behind
+    d.add(d.bolt(x + pw * .62, -12, x + pw * .5, y2 - size * .78, delay=.35, every=11, forks=3, width=1.25, flash=.16),
+          d.bolt(W * .9, -12, W * .82, H * .7, delay=.1, every=7.3, forks=2, rough=.24, flash=.05),
+          d.bolt(W * .16, -12, W * .24, H * .42, delay=.62, every=9.1, forks=2, width=.8),
+          d.bolt(W * .99, H * .3, W * .7, H * 1.02, delay=3.4, every=8.3, forks=2, width=.7),
+          d.bolt(W * .44, -12, W * .37, H * .3, delay=5.2, every=12.7, forks=1, width=.7),
+          d.embers(26, 20, W - 20, H + 4, H * .9))
+    d.add(d.words(INTRO[0], X, y1, size, "d7", TEXT, track=track, delay=.2, step=.05),
+          f'<g class="slam" style="animation-delay:.55s">', d.text(INTRO[1], X, y2, size, "d7", TEXT, track=track))
     d.add(d.ember_text(INTRO[2], x, y2, size, "d7", track=track))
-    x += measure(INTRO[2], size, "d7", track)
-    d.add(d.text(INTRO[3], x, y2, size, "d7", TEXT, track=track), "</g>")
+    d.add(d.text(INTRO[3], x + pw, y2, size, "d7", TEXT, track=track), "</g>")
+    # where the bolt lands
+    d.css.append("@keyframes ring{0%{opacity:0;transform:scale(.2)}1.2%{opacity:.9}8%,100%{opacity:0;transform:scale(3.4)}}")
+    d.add(f'<circle cx="{n(x + pw * .5)}" cy="{n(y2 - size * .4)}" r="26" fill="none" stroke="{EMBER3}" '
+          f'stroke-width="2" opacity="0" style="transform-box:fill-box;transform-origin:center;'
+          f'animation:ring 11s ease-out .4s infinite both"/>')
+    phrases = [f"{up['merged']} pull requests merged upstream, {up['open']} more in review",
+               f"LeetCode {lc['badge']} · {lc['rating']}",
+               f"Codeforces {cf['rank'].title()} · {cf['rating']}",
+               f"{lc['solved']} problems solved and counting"]
+    d.add(f'<g class="fade" style="animation-delay:1s">{d.text("›", X, y3, 19, "m7", EMBER2)}',
+          typed(d, phrases, X + 22, y3, 19, "m4", SOFT), "</g>",
+          d.sheen(delay=1.1, every=9))
     return d.render()
 
 
-def badge(label, value):
+def badge(label, value, delay=0.0):
     """Two-part flat badge, drawn at 2x to sit beside the profile view counter."""
     size, h, pad, track = 20, 56, 18, 2.4
     lw = round(measure(label, size, "d7", track) - track + pad * 2)
     vw = round(measure(value, size, "d7", track) - track + pad * 2)
     d = Doc(lw + vw, h, f"{label}: {value}")
+    d.clip = d.uid("c")
+    d.defs.append(f'<clipPath id="{d.clip}"><rect width="{lw + vw}" height="{h}"/></clipPath>')
     d.add(f'<rect width="{lw}" height="{h}" fill="#555"/>',
           f'<rect x="{lw}" width="{vw}" height="{h}" fill="{EMBER2}"/>',
-          d.text(label, pad, h / 2 + 7, size, "d7", "#fff", track=track),
-          d.text(value, lw + pad, h / 2 + 7, size, "d7", "#fff", track=track))
+          f'<g class="slide" style="animation-delay:{n(delay)}s">'
+          f'{d.text(label, pad, h / 2 + 7, size, "d7", "#fff", track=track)}</g>',
+          d.odometer(value, lw + pad, h / 2 + 7, size, "d7", "#fff", delay=delay + .2, track=track),
+          f'<path d="M{lw} 0 V{h}" stroke="#fff" stroke-width="3" opacity="0" '
+          f'style="animation:strike .65s linear {n(delay + .15)}s both"/>',
+          d.sheen(delay=delay + .9, every=5.5, band=70, strength=.45))
     return d.render()
 
 
@@ -67,8 +94,8 @@ def badges(data):
     lc, cf = data["leetcode"], data["codeforces"]
     return {
         "badge-leetcode.svg": badge(f"LEETCODE {lc['badge'].upper()}", str(lc["rating"])),
-        "badge-codeforces.svg": badge(f"CODEFORCES {cf['rank'].upper()}", str(cf["rating"])),
-        "badge-solved.svg": badge("PROBLEMS SOLVED", "1000+"),
+        "badge-codeforces.svg": badge(f"CODEFORCES {cf['rank'].upper()}", str(cf["rating"]), .15),
+        "badge-solved.svg": badge("PROBLEMS SOLVED", "1000+", .3),
     }
 
 
@@ -79,9 +106,11 @@ def section(title, note=""):
     d = Doc(W, 76, f"{title}. {note}".strip())
     d.backdrop(glow=(0.02, 0.5), radius=20, grid=False, glow_strength=0.24)
     line = d.ember((36, 0, 300, 0))
-    d.add(f'<g class="rise">{d.text(title, 36, 49, 28, "d7", TEXT, track=-0.4)}</g>',
+    d.add(d.bolt(-10, 40, W + 10, 36, delay=.1, every=13, forks=3, rough=.035, width=.9, flash=.1),
+          f'<g class="slam" style="animation-delay:.25s">{d.text(title, 36, 49, 28, "d7", TEXT, track=-0.4)}</g>',
           f'<path class="draw" pathLength="1" d="M36 75 H300" stroke="url(#{line})" stroke-width="2.5" '
-          f'stroke-linecap="round" fill="none" style="animation-delay:.2s"/>')
+          f'stroke-linecap="round" fill="none" style="animation-delay:.2s"/>',
+          d.sheen(delay=.7, every=7))
     if note:
         d.add(f'<g class="fade" style="animation-delay:.3s">'
               f'{d.label(note, W - 36, 47, 14.5, 620, fill=MUTED, track=1, anchor="end")}</g>')
@@ -96,19 +125,22 @@ def slug(owner, repo):
 
 
 def _arrow(x, y):
-    return (f'<path d="M{x} {y + 6} l12 -12 m-9 0 h9 v9" fill="none" stroke="{EMBER2}" stroke-width="2.4" '
-            f'stroke-linecap="round" stroke-linejoin="round"/>')
+    return (f'<path class="nudge" d="M{x} {y + 6} l12 -12 m-9 0 h9 v9" fill="none" stroke="{EMBER2}" '
+            f'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>')
 
 
 def oss_row(data, owner, repo, counts, last, index):
     d = Doc(W, 74, f"{owner}/{repo}: {counts['merged']} merged. Latest: {last['title']}")
-    d.backdrop(glow=(1.0, 0.5), radius=18, grid=False, glow_strength=0.12)
+    d.backdrop(glow=(1.0, 0.5), radius=18, grid=False, glow_strength=0.12, spark_delay=index * .35)
     ember = d.ember()
+    wait = index * .09
+    d.add(d.bolt(W - 150 - d.rng.uniform(0, 60), -8, W - 190 - d.rng.uniform(0, 60), 82, delay=.25 + wait,
+                 every=9 + index * 1.3, forks=1, rough=.3, width=.7, flash=.07))
     cy, x = 37, 26
     avatar = data["avatars"].get(owner)
     clip = d.uid("av")
     d.defs.append(f'<clipPath id="{clip}"><rect x="{x}" y="{cy - 17}" width="34" height="34" rx="8"/></clipPath>')
-    d.add(f'<g class="rise" style="animation-delay:{n(index * .06)}s">'
+    d.add(f'<g class="slide" style="animation-delay:{n(wait)}s">'
           f'<rect x="{x}" y="{cy - 17}" width="34" height="34" rx="8" fill="#fff"/>')
     if avatar:
         d.add(f'<image href="{avatar}" x="{x}" y="{cy - 17}" width="34" height="34" clip-path="url(#{clip})"/>')
@@ -126,9 +158,10 @@ def oss_row(data, owner, repo, counts, last, index):
     title_x = tx + measure(f"#{last['number']}  ", 15.5, "m7")
     d.add(d.text(f"#{last['number']}", tx, cy + 6, 15.5, "m7", EMBER2),
           d.text(fit(last["title"], 15.5, "m4", right - cw - 30 - title_x), title_x, cy + 6, 15.5, "m4", SOFT),
-          d.text(count, right - measure(" merged", 13.5, "m4", 1) - 8, cy + 11, 30, "d7", f"url(#{ember})", anchor="end"),
-          d.text("merged", right, cy + 7, 13.5, "m4", MUTED, anchor="end", track=1),
-          _arrow(W - 50, cy), "</g>")
+          d.text("merged", right, cy + 7, 13.5, "m4", MUTED, anchor="end", track=1), "</g>",
+          d.odometer(count, right - measure(" merged", 13.5, "m4", 1) - 8 - measure(count, 30, "d7"), cy + 11, 30,
+                     "d7", EMBER2, delay=.3 + wait),
+          _arrow(W - 50, cy), d.sheen(delay=.9 + index * .14, every=8))
     return d.render()
 
 
@@ -136,15 +169,16 @@ def oss_review(data, up, waiting):
     """One row naming the best-known projects with pull requests still open."""
     d = Doc(W, 74, f"{up['open']} more pull requests in review, including "
                    + ", ".join("/".join(k) for k in waiting[:5]) + ".")
-    d.backdrop(glow=(0.0, 0.5), radius=18, grid=False, glow_strength=0.12)
+    d.backdrop(glow=(0.0, 0.5), radius=18, grid=False, glow_strength=0.12, spark_delay=3)
     cy = 37
     head = f"{up['open']} more in review"
-    d.add(f'<g class="rise"><circle cx="42" cy="{cy}" r="6" fill="{EMBER3}"/>'
+    d.add(d.bolt(W * .5, -8, W * .46, 82, delay=1, every=10.5, forks=1, rough=.3, width=.7, flash=.07),
+          f'<g class="slide" style="animation-delay:.8s"><circle cx="42" cy="{cy}" r="6" fill="{EMBER3}"/>'
           f'<circle class="ping" cx="42" cy="{cy}" r="6" fill="{EMBER3}"/>',
           d.text(head, 66, cy + 7, 20, "d7", TEXT), "</g>")
     cx = 66 + measure(head, 20, "d7") + 26
     shown = 0
-    d.add('<g class="fade" style="animation-delay:.25s">')
+    d.add('<g class="fade" style="animation-delay:1.1s">')
     for owner, repo in waiting:
         name = f"{owner}/{repo}"
         w = measure(name, 14, "m4") + 24
@@ -156,7 +190,7 @@ def oss_review(data, up, waiting):
         shown += 1
     if len(waiting) > shown:
         d.add(d.text(f"+{len(waiting) - shown} more", cx + 6, cy + 5, 14, "m4", MUTED))
-    d.add("</g>", _arrow(W - 50, cy))
+    d.add("</g>", _arrow(W - 50, cy), d.sheen(delay=2.2, every=8))
     return d.render()
 
 
@@ -201,12 +235,20 @@ def experience(data):
     d.backdrop(glow=(0.0, 0.0), glow_strength=0.2)
     rail = 222
     line = d.ember((0, rows[0][0], 0, rows[-1][0]))
-    d.add(f'<path class="draw" pathLength="1" d="M{rail} {rows[0][0] - 6} V{rows[-1][0] - 6}" fill="none" '
-          f'stroke="url(#{line})" stroke-width="2.5" stroke-linecap="round"/>')
+    track = f"M{rail} {rows[0][0] - 6} V{rows[-1][0] - 6}"
+    d.add(d.bolt(rail + 60, -12, rail, rows[0][0] - 6, delay=.15, every=12, forks=2, rough=.3, flash=.1),
+          d.bolt(W * .86, -12, W * .8, d.h * .55, delay=4.5, every=9.4, forks=3, width=.8, flash=.04),
+          d.embers(16, 20, W - 20, d.h + 4, d.h * .5),
+          f'<path class="draw" pathLength="1" d="{track}" fill="none" '
+          f'stroke="url(#{line})" stroke-width="2.5" stroke-linecap="round" style="animation-delay:.3s"/>',
+          d.comet(track, 3.2, 1.5, tail=.16, width=3))
     for i, (ry, year, name, role, lines) in enumerate(rows):
-        d.add(f'<g class="rise" style="animation-delay:{n(.1 + i * .14)}s">',
+        d.add(f'<circle class="ping" cx="{rail}" cy="{ry - 6}" r="7" fill="{EMBER2}" opacity="0" '
+              f'style="animation-delay:{n(.4 + i * .8)}s"/>',
+              f'<g class="pop" style="animation-delay:{n(.35 + i * .22)}s">'
+              f'<circle cx="{rail}" cy="{ry - 6}" r="7" fill="{BG}" stroke="{EMBER2}" stroke-width="2.5"/></g>',
+              f'<g class="slide" style="animation-delay:{n(.4 + i * .22)}s">',
               d.text(year, rail - 34, ry, 17, "m7", EMBER2, anchor="end", track=0.5),
-              f'<circle cx="{rail}" cy="{ry - 6}" r="7" fill="{BG}" stroke="{EMBER2}" stroke-width="2.5"/>',
               d.text(name, rail + 36, ry + 1, 24, "d7", TEXT, track=-0.3))
         chip, _ = d.chip(role, rail + 36 + measure(name, 24, "d7", -0.3) + 16, ry - 21, 13.5, "m4", SOFT,
                          PANEL2, BORDER, pad=12, h=30)
@@ -238,7 +280,10 @@ def agentflow(data):
                     "MongoDB, Qdrant, S3 and Razorpay.")
     d.backdrop(glow=(0.1, 0.0), glow_strength=0.2)
     X = 64
-    d.add(f'<g class="rise">{d.text("AgentflowAI", X, 110, 48, "d7", TEXT, track=-1)}',
+    d.add(d.bolt(X + 250, -12, X + 180, 76, delay=.2, every=14, forks=3, rough=.26, width=1.1, flash=.12),
+          d.bolt(W * .93, -12, W * .88, 170, delay=6, every=10.2, forks=2, width=.8),
+          d.embers(18, 20, W - 20, 704, 300),
+          f'<g class="slam" style="animation-delay:.3s">{d.text("AgentflowAI", X, 110, 48, "d7", TEXT, track=-1)}',
           d.text("A multi-agent AI platform, split into microservices and deployed on AWS ECS Fargate.",
                  X, 148, 20, "d5", SOFT), "</g>")
     link, lw = d.chip("repo  ↗", 0, 0, 14.5, "m7", TEXT, PANEL2, EMBER2, pad=18, h=40)
@@ -417,25 +462,29 @@ PROJECTS = [
 ]
 
 
-def card(p):
+def card(p, index=0):
     d = Doc(CW, CH, f"{p['name']}: {p['body']} Built with {', '.join(p['chips'])}.")
-    d.backdrop(glow=(0.95, 0.0), radius=24, glow_strength=0.2)
+    d.backdrop(glow=(0.95, 0.0), radius=24, glow_strength=0.2, spark_delay=index * .9)
     X = 36
-    d.add(f'<g class="rise">{d.label(p["kicker"], X, 62, 12.5, 330, "m7", EMBER2, track=2.2)}',
-          d.text(p["name"], X, 112, 38, "d7", TEXT, track=-0.6), "</g>",
+    d.add(d.bolt(CW - 70 - index * 22, -10, CW - 150 + index * 14, 150, delay=.2 + index * .18, every=8.5 + index * 1.7,
+                 forks=2, rough=.26, flash=.1),
+          d.embers(9, 20, CW - 20, CH + 4, CH * .7),
+          f'<g class="slide" style="animation-delay:{n(.1 + index * .1)}s">'
+          f'{d.label(p["kicker"], X, 62, 12.5, 330, "m7", EMBER2, track=2.2)}</g>',
+          f'<g class="slam" style="animation-delay:{n(.3 + index * .1)}s">'
+          f'{d.text(p["name"], X, 112, 38, "d7", TEXT, track=-0.6)}</g>',
           f'<g class="rise" style="animation-delay:.15s">')
     for i, line in enumerate(wrap(p["body"], 17.5, "d5", 336)):
         d.add(d.text(line, X, 152 + i * 27, 17.5, "d5", SOFT))
     d.add("</g>", f'<g class="fade" style="animation-delay:.35s">{p["motif"](d, 400, 44)}</g>')
     cx = X
-    d.add(f'<g class="rise" style="animation-delay:.3s">')
-    for name in p["chips"]:
+    d.add("<g>")
+    d.add("</g>")
+    for k, name in enumerate(p["chips"]):
         svg, w = d.chip(name, cx, CH - 68, 13.5, "m4", SOFT, PANEL2, BORDER, pad=12, h=32)
-        d.add(svg)
+        d.add(f'<g class="pop" style="animation-delay:{n(.6 + k * .09)}s">{svg}</g>')
         cx += w + 8
-    d.add("</g>",
-          f'<path d="M{CW - 58} {CH - 44} l12 -12 m-9 0 h9 v9" fill="none" stroke="{EMBER2}" stroke-width="2.4" '
-          f'stroke-linecap="round" stroke-linejoin="round"/>')
+    d.add(_arrow(CW - 58, CH - 50), d.sheen(delay=1.2 + index * .3, every=10))
     return d.render()
 
 
@@ -452,10 +501,14 @@ BUTTONS = [
 ]
 
 
-def button(label, primary):
+def button(label, primary, index=0):
     size, h, pad = 19, 56, 26
     w = round(measure(label, size, "d7") + pad * 2 + 26)
     d = Doc(w, h, label)
+    d.clip = d.uid("c")
+    d.defs.append(f'<clipPath id="{d.clip}"><rect width="{w}" height="{h}" rx="{h / 2}"/></clipPath>')
+    wait = .1 + index * .09
+    d.add(f'<g class="pop" style="animation-delay:{n(wait)}s">')
     if primary:
         fill = d.ember((0, 0, w, 0))
         d.add(f'<rect width="{w}" height="{h}" rx="{h / 2}" fill="url(#{fill})"/>')
@@ -466,8 +519,12 @@ def button(label, primary):
         ink = TEXT
     ax = w - pad - 12
     d.add(d.text(label, pad, h / 2 + 6.5, size, "d7", ink),
-          f'<path d="M{ax} {h / 2 + 6} l11 -11 m-8.5 0 h8.5 v8.5" fill="none" stroke="{ink if primary else EMBER2}" '
-          f'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>')
+          f'<path class="nudge" d="M{ax} {h / 2 + 6} l11 -11 m-8.5 0 h8.5 v8.5" fill="none" '
+          f'stroke="{ink if primary else EMBER2}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" '
+          f'style="animation-delay:{n(index * .2)}s"/>')
+    if not primary:
+        d.add(d.comet(rrect(.75, .75, w - 1.5, h - 1.5, h / 2), 3.6, wait + .6 + index * .5, tail=.16))
+    d.add(d.sheen(delay=wait + .5, every=6, band=60, strength=.5 if primary else .14), "</g>")
     return d.render()
 
 
@@ -478,10 +535,18 @@ def footer(data):
     size, gap = 40, 18
     widths = [measure(p, size, "d7", -0.8) for p in parts]
     x = (W - sum(widths) - gap * (len(parts) - 1)) / 2
+    words = []
     for i, (p, w) in enumerate(zip(parts, widths)):
+        at = .25 + i * .5
+        # each line lands with its own strike
+        d.add(d.bolt(x + w * d.rng.uniform(.3, .7), -12, x + w / 2, 54, delay=at, every=9 + i * 2.3, forks=2,
+                     rough=.3, width=1.1 if i == 2 else .85, flash=.16 if i == 2 else .08))
         body = d.ember_text(p, x, 89, size, "d7", track=-0.8) if i == 2 else d.text(p, x, 89, size, "d7", TEXT, track=-0.8)
-        d.add(f'<g class="rise" style="animation-delay:{n(.15 + i * .45)}s">{body}</g>')
+        words.append(f'<g class="slam" style="animation-delay:{n(at + .08)}s">{body}</g>')
         x += w + gap
+    d.add(d.bolt(40, -12, 110, 160, delay=4, every=7.7, forks=3, width=.8),
+          d.bolt(W - 50, -12, W - 130, 160, delay=5.6, every=8.9, forks=3, width=.8),
+          d.embers(30, 20, W - 20, 154, 140), *words, d.sheen(delay=2, every=8))
     return d.render()
 
 
@@ -509,13 +574,17 @@ def stats(data):
                     "Languages behind the logic: " + ", ".join(f"{k} {v:.0f}%" for k, v in langs) + ".")
     d.backdrop(glow=(0.5, 1.2), glow_strength=0.16)
     X, split = 56, 842
+    d.add(d.bolt(split + 120, -12, split + 60, 150, delay=.2, every=11.5, forks=3, rough=.26, flash=.1),
+          d.bolt(W * .3, -12, W * .34, 120, delay=5, every=9.7, forks=2, width=.75),
+          d.embers(22, 20, W - 20, d.h + 4, d.h * .6))
 
     # -- LeetCode ----------------------------------------------------------
     right = split - 34
     solved = f"{lc['solved']} solved"
-    d.add(f'<g class="rise">{d.text("LeetCode", X, 76, 28, "d7", TEXT, track=-0.4)}',
+    d.add(f'<g class="slam" style="animation-delay:.3s">{d.text("LeetCode", X, 76, 28, "d7", TEXT, track=-0.4)}</g>',
+          d.odometer(solved, X, 112, 15.5, "m7", SOFT, delay=.5),
+          f'<g class="rise" style="animation-delay:.35s">',
           d.text(f"{lc['badge']} · {lc['rating']}", right, 74, 16, "m7", EMBER2, anchor="end"),
-          d.text(solved, X, 112, 15.5, "m7", SOFT),
           d.text(f"{lc['easy']} easy · {lc['medium']} medium · {lc['hard']} hard",
                  X + measure(solved, 15.5, "m7") + 18, 112, 15.5, "m4", MUTED),
           d.text(f"{active} active days · best streak {_streak(days, first, last)}", right, 112, 15.5, "m4",
@@ -540,7 +609,7 @@ def stats(data):
                 fill = f'fill="{EMBER3}"'
             col.append(f'<rect x="{n(X + w * pitch)}" y="{n(top + r * pitch)}" width="{n(cell)}" '
                        f'height="{n(cell)}" rx="2.6" {fill}/>')
-        d.add(f'<g class="fade" style="animation-delay:{n(.15 + w * .014)}s">{"".join(col)}</g>')
+        d.add(f'<g class="drop" style="animation-delay:{n(.4 + w * .022)}s">{"".join(col)}</g>')
         start = first + timedelta(days=w * 7)
         if start.month != month and start.day <= 7 and w < 51:
             d.add(d.text(start.strftime("%b"), X + w * pitch, top + 7 * pitch + 20, 13, "m4", MUTED))
@@ -562,16 +631,18 @@ def stats(data):
     d.add(f'<g class="fade" style="animation-delay:.3s"><g transform="rotate(-90 {cx} {cy})">')
     for (name, share), color in zip(langs, colors):
         length = circ * share / total
-        d.add(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{color}" stroke-width="18" '
-              f'stroke-dasharray="{n(max(length - 2.5, 0.5))} {n(circ)}" stroke-dashoffset="{n(-at)}"/>')
+        d.add(f'<circle class="arc" cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{color}" stroke-width="18" '
+              f'stroke-dasharray="{n(max(length - 2.5, 0.5))} {n(circ)}" stroke-dashoffset="{n(-at)}" '
+              f'style="animation-delay:{n(.5 + 1.1 * at / circ)}s"/>')
         at += length
     d.add("</g></g>")
     for i, ((name, share), color) in enumerate(zip(langs, colors)):
         y = 138 + i * 24
-        d.add(f'<g class="rise" style="animation-delay:{n(.3 + i * .07)}s">'
+        d.add(f'<g class="slide" style="animation-delay:{n(.6 + i * .12)}s">'
               f'<rect x="{lx + 122}" y="{y - 9}" width="10" height="10" rx="3" fill="{color}"/>',
               d.text(name, lx + 140, y, 14.5, "m4", SOFT),
               d.text(f"{100 * share / total:.0f}%", W - 56, y, 14.5, "m7", TEXT, anchor="end"), "</g>")
+    d.add(d.sheen(delay=1.8, every=9))
     return d.render()
 
 
@@ -591,8 +662,8 @@ def everything(data):
         **badges(data),
         **oss(data),
     }
-    for p in PROJECTS:
-        out[p["file"]] = card(p)
-    for name, label, _, primary in BUTTONS:
-        out[name] = button(label, primary)
+    for i, p in enumerate(PROJECTS):
+        out[p["file"]] = card(p, i)
+    for i, (name, label, _, primary) in enumerate(BUTTONS):
+        out[name] = button(label, primary, i)
     return out

@@ -52,6 +52,23 @@ BASE_CSS = f"""
 .roll{{animation:roll 1.5s cubic-bezier(.16,.84,.24,1) both}}
 .ping{{transform-box:fill-box;transform-origin:center;animation:ping 2s ease-out infinite}}
 .flow{{stroke-dasharray:4 8;animation:flow 1.1s linear infinite}}
+@keyframes slide{{from{{opacity:0;transform:translateX(-46px)}}to{{opacity:1;transform:none}}}}
+@keyframes slam{{0%{{opacity:0;transform:scale(1.35)}}60%{{opacity:1;transform:scale(.97)}}100%{{opacity:1;transform:none}}}}
+@keyframes pop{{0%{{opacity:0;transform:scale(0)}}70%{{opacity:1;transform:scale(1.2)}}100%{{opacity:1;transform:none}}}}
+@keyframes drop{{from{{opacity:0;transform:translateY(-16px)}}to{{opacity:1;transform:none}}}}
+@keyframes zap{{0%{{stroke-dashoffset:1;opacity:1}}75%{{stroke-dashoffset:0;opacity:1}}100%{{stroke-dashoffset:0;opacity:0}}}}
+@keyframes orbit{{from{{stroke-dashoffset:var(--o);opacity:var(--a)}}to{{stroke-dashoffset:var(--e);opacity:var(--a)}}}}
+@keyframes strike{{0%{{opacity:0}}8%{{opacity:1}}20%{{opacity:.2}}30%{{opacity:1}}50%{{opacity:.45}}70%{{opacity:.8}}100%{{opacity:0}}}}
+@keyframes float{{0%{{opacity:0;transform:none}}15%{{opacity:var(--a)}}100%{{opacity:0;transform:translate(var(--x),var(--y))}}}}
+@keyframes nudge{{0%,100%{{transform:none}}50%{{transform:translate(3px,-3px)}}}}
+@keyframes arc{{from{{stroke-dasharray:0 999}}}}
+.slide{{animation:slide .8s {EASE} both}}
+.slam{{transform-box:fill-box;transform-origin:center;animation:slam .55s cubic-bezier(.2,.9,.3,1) both}}
+.pop{{transform-box:fill-box;transform-origin:center;animation:pop .5s {EASE} both}}
+.drop{{animation:drop .5s {EASE} both}}
+.zap{{stroke-dasharray:1;animation:zap 1.5s {EASE} both}}
+.arc{{animation:arc 1.2s {EASE} both}}
+.nudge{{animation:nudge 1.6s ease-in-out infinite}}
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
 """
 
@@ -137,6 +154,7 @@ class Doc:
         self.body = []
         self._seq = 0
         self.rng = random.Random(label)
+        self.clip = None
 
     # -- plumbing ---------------------------------------------------------
     def uid(self, prefix="u"):
@@ -211,8 +229,11 @@ class Doc:
                + self.text(label, x + pad, y + h / 2 + size * 0.35, size, font, fill))
         return svg, w
 
-    def backdrop(self, glow=(0.84, 0.1), radius=28, grid=True, glow_strength=0.2):
-        """Rounded dark panel with a dot grid and an ember glow. Returns the clip id."""
+    def backdrop(self, glow=(0.84, 0.1), radius=28, grid=True, glow_strength=0.2, spark=True, spark_delay=0.0):
+        """Rounded dark panel with a dot grid and an ember glow. Returns the clip id.
+
+        The border lights up once as the image loads, then a spark keeps circling it.
+        """
         clip, glow_id, dots, fade, mask = (self.uid(p) for p in ("c", "gl", "dt", "fd", "mk"))
         gx, gy = glow[0] * self.w, glow[1] * self.h
         self.defs.append(
@@ -234,7 +255,107 @@ class Doc:
         self.add(f'<rect width="{self.w}" height="{self.h}" fill="url(#{glow_id})"/></g>',
                  f'<rect x=".5" y=".5" width="{self.w - 1}" height="{self.h - 1}" rx="{radius}" '
                  f'fill="none" stroke="{BORDER}"/>')
+        self.clip = clip
+        edge = rrect(.5, .5, self.w - 1, self.h - 1, radius)
+        self.add(f'<path class="zap" pathLength="1" d="{edge}" fill="none" stroke="url(#{self.ember((0, 0, self.w, 0))})" '
+                 f'stroke-width="2" opacity="0"/>')
+        if spark:
+            self.add(self.comet(edge, max(5, (self.w + self.h) / 130), 1.4 + spark_delay))
         return clip
+
+    # -- motion -----------------------------------------------------------
+    def comet(self, path, dur, delay=0.0, tail=0.07, width=2.0):
+        """A spark with a fading tail that runs along a path, forever."""
+        out = []
+        for length, alpha, color, wd in ((tail, .18, EMBER2, width * 1.6), (tail * .5, .5, EMBER3, width),
+                                         (tail * .14, 1, "#fff", width)):
+            out.append(
+                f'<path pathLength="1" d="{path}" fill="none" stroke="{color}" stroke-width="{n(wd)}" '
+                f'stroke-linecap="round" stroke-dasharray="{n(length)} {n(1 - length)}" opacity="0" '
+                f'style="--o:{n(length)};--e:{n(length - 1)};--a:{alpha};'
+                f'animation:orbit {n(dur)}s linear {n(delay)}s infinite"/>')
+        return "".join(out)
+
+    def _strike(self, delay, every):
+        """Inline style for a lightning flicker: once after delay, or again every `every` seconds."""
+        if not every:
+            return f'opacity="0" style="animation:strike .65s linear {n(delay)}s both"'
+        name = self.uid("st")
+        k = 65 / every
+        steps = ((0, 0), (.08, 1), (.2, .2), (.3, 1), (.5, .45), (.7, .8), (1, 0))
+        self.css.append(f"@keyframes {name}{{" + "".join(f"{n(t * k)}%{{opacity:{a}}}" for t, a in steps)
+                        + "100%{opacity:0}}")
+        return f'opacity="0" style="animation:{name} {n(every)}s linear {n(delay)}s infinite both"'
+
+    def bolt(self, x1, y1, x2, y2, delay=0.0, every=0.0, forks=2, rough=0.2, width=1.0, flash=0.0):
+        """Lightning from one point to another. It strikes after delay and, if every is set, keeps
+        coming back. flash lights the whole panel with it. Invisible when nothing animates."""
+        rng = self.rng
+        main = jag(rng, x1, y1, x2, y2, rough)
+        span, heading = math.hypot(x2 - x1, y2 - y1), math.atan2(y2 - y1, x2 - x1)
+        side = []
+        for _ in range(forks):
+            ax, ay = main[rng.randrange(3, len(main) - 4)]
+            turn = heading + rng.choice((-1, 1)) * rng.uniform(.35, .85)
+            reach = span * rng.uniform(.18, .38)
+            side.append(jag(rng, ax, ay, ax + math.cos(turn) * reach, ay + math.sin(turn) * reach, rough, 3))
+
+        def d(lines):
+            return " ".join("M" + " L".join(f"{n(x)} {n(y)}" for x, y in pts) for pts in lines)
+
+        trunk, twigs = d([main]), d(side)
+        out = [f'<g clip-path="url(#{self.clip})"><g fill="none" stroke-linejoin="round" stroke-linecap="round" '
+               f'{self._strike(delay, every)}>']
+        if flash:
+            out.append(f'<rect width="{self.w}" height="{self.h}" fill="#fff" fill-opacity="{n(flash)}" stroke="none"/>')
+        out.append(f'<path d="{trunk}" stroke="{EMBER2}" stroke-opacity=".22" stroke-width="{n(11 * width)}"/>'
+                   f'<path d="{trunk}" stroke="{EMBER3}" stroke-opacity=".6" stroke-width="{n(4 * width)}"/>')
+        if side:
+            out.append(f'<path d="{twigs}" stroke="{EMBER2}" stroke-opacity=".3" stroke-width="{n(5 * width)}"/>'
+                       f'<path d="{twigs}" stroke="#fff" stroke-opacity=".85" stroke-width="{n(.9 * width)}"/>')
+        out.append(f'<path d="{trunk}" stroke="#fff" stroke-width="{n(1.6 * width)}"/></g></g>')
+        return "".join(out)
+
+    def embers(self, count, x0, x1, y, rise, delay=0.5):
+        """Sparks drifting up from y, forever. Invisible when nothing animates."""
+        rng, out = self.rng, [f'<g clip-path="url(#{self.clip})">']
+        for _ in range(count):
+            dur = rng.uniform(3.5, 8)
+            out.append(
+                f'<circle cx="{n(rng.uniform(x0, x1))}" cy="{n(y + rng.uniform(-8, 8))}" r="{n(rng.uniform(1, 2.6))}" '
+                f'fill="{rng.choice((EMBER1, EMBER2, EMBER3))}" opacity="0" '
+                f'style="--x:{n(rng.uniform(-40, 40))}px;--y:{n(-rise * rng.uniform(.55, 1))}px;'
+                f'--a:{n(rng.uniform(.45, .95))};animation:float {n(dur)}s ease-out {n(delay + rng.uniform(0, dur))}s infinite"/>')
+        return "".join(out) + "</g>"
+
+    def sheen(self, delay=0.6, every=0.0, band=140, strength=0.09):
+        """A band of light that crosses the panel after delay, and again every `every` seconds."""
+        grad, name = self.uid("sn"), self.uid("sw")
+        self.defs.append(
+            f'<linearGradient id="{grad}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
+            f'<stop offset=".5" stop-color="#fff" stop-opacity="{n(strength)}"/>'
+            f'<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>')
+        far = self.w + band * 2 + self.h
+        cross = 1.1 + self.w / 1500
+        if every:
+            self.css.append(f"@keyframes {name}{{0%{{transform:none}}{n(100 * cross / every)}%,100%"
+                            f"{{transform:translateX({n(far)}px)}}}}")
+            anim = f"{name} {n(every)}s ease-in-out {n(delay)}s infinite both"
+        else:
+            self.css.append(f"@keyframes {name}{{from{{transform:none}}to{{transform:translateX({n(far)}px)}}}}")
+            anim = f"{name} {n(cross)}s ease-in-out {n(delay)}s both"
+        return (f'<g clip-path="url(#{self.clip})"><g style="animation:{anim}">'
+                f'<rect x="{n(-band - self.h * .7)}" y="-10" width="{band}" height="{self.h + 20}" fill="url(#{grad})" '
+                f'transform="skewX(-20)"/></g></g>')
+
+    def words(self, s, x, y, size, font="d7", fill=TEXT, track=0.0, delay=0.0, step=0.06, cls="rise"):
+        """Text whose words come in one after another."""
+        out = []
+        for i, word in enumerate(s.split(" ")):
+            out.append(f'<g class="{cls}" style="animation-delay:{n(delay + i * step)}s">'
+                       f'{self.text(word, x, y, size, font, fill, track=track)}</g>')
+            x += measure(word + " ", size, font, track)
+        return "".join(out)
 
     def ember(self, box=None):
         """Ember gradient id. box=(x1, y1, x2, y2) pins it to user space (needed for straight lines)."""
@@ -328,6 +449,29 @@ def typed(doc, phrases, x, y, size, font="m4", fill=TEXT, cursor=EMBER2, hold=2.
         f'values="{";".join(n(v + 5) for v in cur_x)}" '
         f'keyTimes="{";".join(f"{t / total:.4f}" for t in cur_t)}"/></rect>')
     return "".join(out)
+
+
+def jag(rng, x1, y1, x2, y2, rough=0.2, depth=4):
+    """Points of a jagged line between two ends, by midpoint displacement."""
+    pts = [(x1, y1), (x2, y2)]
+    amp = math.hypot(x2 - x1, y2 - y1) * rough
+    for _ in range(depth):
+        nxt = [pts[0]]
+        for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+            dx, dy = bx - ax, by - ay
+            seg = math.hypot(dx, dy) or 1
+            off = rng.uniform(-amp, amp)
+            nxt += [((ax + bx) / 2 - dy / seg * off, (ay + by) / 2 + dx / seg * off), (bx, by)]
+        pts, amp = nxt, amp * .5
+    return pts
+
+
+def rrect(x, y, w, h, r):
+    """Outline of a rounded rectangle as a path, clockwise from the top left."""
+    r = min(r, w / 2, h / 2)
+    a = f"A{n(r)} {n(r)} 0 0 1"
+    return (f"M{n(x + r)} {n(y)} H{n(x + w - r)} {a} {n(x + w)} {n(y + r)} V{n(y + h - r)} {a} {n(x + w - r)} {n(y + h)} "
+            f"H{n(x + r)} {a} {n(x)} {n(y + h - r)} V{n(y + r)} {a} {n(x + r)} {n(y)}Z")
 
 
 def elbow(x1, y1, x2, y2, r=None):
