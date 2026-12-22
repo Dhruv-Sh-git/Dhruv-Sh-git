@@ -64,7 +64,7 @@ def intro(data):
     phrases = [f"{up['merged']} pull requests merged upstream, {up['open']} more in review",
                f"LeetCode {lc['badge']} · {lc['rating']}",
                f"Codeforces {cf['rank'].title()} · {cf['rating']}",
-               f"{lc['solved']} problems solved and counting"]
+               "1000+ DSA problems solved across platforms"]
     d.add(f'<g class="fade" style="animation-delay:1s">{d.text("›", X, y3, 19, "m7", EMBER2)}',
           typed(d, phrases, X + 22, y3, 19, "m4", SOFT), "</g>",
           d.sheen(delay=1.1, every=9))
