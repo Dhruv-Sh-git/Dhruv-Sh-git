@@ -80,7 +80,7 @@ def badge(label, value, delay=0.0):
     d.clip = d.uid("c")
     d.defs.append(f'<clipPath id="{d.clip}"><rect width="{lw + vw}" height="{h}"/></clipPath>')
     d.add(f'<rect width="{lw}" height="{h}" fill="#555"/>',
-          f'<rect x="{lw}" width="{vw}" height="{h}" fill="{EMBER2}"/>',
+          f'<rect x="{lw}" width="{vw}" height="{h}" fill="{EMBER1}"/>',
           f'<g class="slide" style="animation-delay:{n(delay)}s">'
           f'{d.text(label, pad, h / 2 + 7, size, "d7", "#fff", track=track)}</g>',
           d.odometer(value, lw + pad, h / 2 + 7, size, "d7", "#fff", delay=delay + .2, track=track),
@@ -512,7 +512,7 @@ def button(label, primary, index=0):
     if primary:
         fill = d.ember((0, 0, w, 0))
         d.add(f'<rect width="{w}" height="{h}" rx="{h / 2}" fill="url(#{fill})"/>')
-        ink = "#160903"
+        ink = "#04140B"
     else:
         d.add(f'<rect x=".75" y=".75" width="{w - 1.5}" height="{h - 1.5}" rx="{h / 2 - .75}" fill="{PANEL}" '
               f'stroke="#3A4252" stroke-width="1.5"/>')

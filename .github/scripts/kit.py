@@ -30,9 +30,10 @@ TEXT = "#F3F5F9"
 SOFT = "#C4CBD6"
 MUTED = "#8E98A8"
 FAINT = "#5A6474"
-EMBER1 = "#FF3D1F"
-EMBER2 = "#FF8A2A"
-EMBER3 = "#FFD166"
+# green and silver; the names are left over from the orange theme
+EMBER1 = "#0C8A4B"
+EMBER2 = "#22D47E"
+EMBER3 = "#D6DEE6"
 GREEN = "#3FB950"
 
 EASE = "cubic-bezier(.2,.7,.2,1)"

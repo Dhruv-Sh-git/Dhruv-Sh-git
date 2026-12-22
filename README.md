@@ -9,7 +9,7 @@
   <a href="https://leetcode.com/u/dhruv-bit/"><img src="assets/badge-leetcode.svg" height="28" alt="LeetCode Knight" /></a>
   <a href="https://codeforces.com/profile/Dr3w"><img src="assets/badge-codeforces.svg" height="28" alt="Codeforces Specialist" /></a>
   <img src="assets/badge-solved.svg" height="28" alt="1000+ problems solved" />
-  <img src="https://komarev.com/ghpvc/?username=dhruv-sh-git&base=0&label=PROFILE+VIEWS&color=FF8A2A&style=for-the-badge" height="28" alt="Profile views" />
+  <img src="https://komarev.com/ghpvc/?username=dhruv-sh-git&base=0&label=PROFILE+VIEWS&color=0C8A4B&style=for-the-badge" height="28" alt="Profile views" />
   <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExcDFwZzQ1NzMyemQ0dTdsYzhtcjhpZjZ4ZTk2ZHFvaHpiZ3F2MngybyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/31vamYdZV5ISQ/giphy.gif" height="46" alt="Pikachu dancing" />
 </p>
 
