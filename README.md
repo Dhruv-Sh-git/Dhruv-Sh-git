@@ -28,7 +28,7 @@
 
 <!-- OSS:START -->
 <p align="center">
-  <a href="https://github.com/apache/iceberg-python/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><img src="assets/oss-apache-iceberg-python.svg" width="100%" alt="apache/iceberg-python: 12 merged" /></a>
+  <a href="https://github.com/apache/iceberg-python/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><img src="assets/oss-apache-iceberg-python.svg" width="100%" alt="apache/iceberg-python: 14 merged" /></a>
   <a href="https://github.com/kubernetes-sigs/inference-perf/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><img src="assets/oss-kubernetes-sigs-inference-perf.svg" width="100%" alt="kubernetes-sigs/inference-perf: 9 merged" /></a>
   <a href="https://github.com/microsoft/agent-framework/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><img src="assets/oss-microsoft-agent-framework.svg" width="100%" alt="microsoft/agent-framework: 7 merged" /></a>
   <a href="https://github.com/NVIDIA/NeMo-Relay/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><img src="assets/oss-nvidia-nemo-relay.svg" width="100%" alt="NVIDIA/NeMo-Relay: 7 merged" /></a>
@@ -36,7 +36,7 @@
   <a href="https://github.com/huggingface/huggingface_hub/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><img src="assets/oss-huggingface-huggingface-hub.svg" width="100%" alt="huggingface/huggingface_hub: 1 merged" /></a>
   <a href="https://github.com/Automattic/mongoose/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><img src="assets/oss-automattic-mongoose.svg" width="100%" alt="Automattic/mongoose: 1 merged" /></a>
   <a href="https://github.com/comet-ml/opik/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><img src="assets/oss-comet-ml-opik.svg" width="100%" alt="comet-ml/opik: 1 merged" /></a>
-  <a href="https://github.com/search?q=is%3Apr+is%3Aopen+author%3ADhruv-Sh-git+-user%3ADhruv-Sh-git&type=pullrequests"><img src="assets/oss-in-review.svg" width="100%" alt="39 more pull requests in review" /></a>
+  <a href="https://github.com/search?q=is%3Apr+is%3Aopen+author%3ADhruv-Sh-git+-user%3ADhruv-Sh-git&type=pullrequests"><img src="assets/oss-in-review.svg" width="100%" alt="37 more pull requests in review" /></a>
 </p>
 
 <details>
@@ -45,7 +45,7 @@
 
 <table>
   <tr><th align="left">Repository</th><th>Merged</th><th>In review</th><th align="left"></th></tr>
-  <tr><td><img src="https://github.com/apache.png?size=32" width="16" height="16" alt="" align="top" /> <a href="https://github.com/apache/iceberg-python/pulls?q=is%3Apr+author%3ADhruv-Sh-git">apache/iceberg-python</a></td><td align="center">12</td><td align="center">13</td><td><code>████████████░░░░░░░░░░░░░</code></td></tr>
+  <tr><td><img src="https://github.com/apache.png?size=32" width="16" height="16" alt="" align="top" /> <a href="https://github.com/apache/iceberg-python/pulls?q=is%3Apr+author%3ADhruv-Sh-git">apache/iceberg-python</a></td><td align="center">14</td><td align="center">11</td><td><code>██████████████░░░░░░░░░░░</code></td></tr>
   <tr><td><img src="https://github.com/kubernetes-sigs.png?size=32" width="16" height="16" alt="" align="top" /> <a href="https://github.com/kubernetes-sigs/inference-perf/pulls?q=is%3Apr+author%3ADhruv-Sh-git">kubernetes-sigs/inference-perf</a></td><td align="center">9</td><td align="center">2</td><td><code>█████████░░</code></td></tr>
   <tr><td><img src="https://github.com/microsoft.png?size=32" width="16" height="16" alt="" align="top" /> <a href="https://github.com/microsoft/agent-framework/pulls?q=is%3Apr+author%3ADhruv-Sh-git">microsoft/agent-framework</a></td><td align="center">7</td><td align="center">0</td><td><code>███████</code></td></tr>
   <tr><td><img src="https://github.com/NVIDIA.png?size=32" width="16" height="16" alt="" align="top" /> <a href="https://github.com/NVIDIA/NeMo-Relay/pulls?q=is%3Apr+author%3ADhruv-Sh-git">NVIDIA/NeMo-Relay</a></td><td align="center">7</td><td align="center">0</td><td><code>███████</code></td></tr>
