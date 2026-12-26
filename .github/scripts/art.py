@@ -38,63 +38,171 @@ DOOM = 1.5
 
 
 def _doom(d, cx):
-    """A hooded figure in a riveted silver mask and a green cloak. He fills the panel as the image
-    loads, a bolt hits him at DOOM seconds and he flickers out. Invisible when nothing animates."""
+    """A hooded figure in a weathered steel mask and a green cloak, lit from the upper left. He fills
+    the panel as the image loads, a bolt hits him at DOOM seconds and he flickers out. Invisible when
+    nothing animates."""
     H = d.h
-    cloak, hood, steel, glow = (d.uid(p) for p in ("dk", "dh", "ds", "dg"))
+    (cloth, shade, steel, side, void, glow, rivet, disc, soft, softer, weave, brushed, mclip, gclip, iris, hem) = (
+        d.uid(p) for p in ("dk", "dh", "ds", "dd", "dv", "dg", "dr", "dc", "b", "b", "tx", "tx", "mc", "gc", "di", "dm"))
+    mask = ("M-39 70 C-40 51 -25 41 0 41 C25 41 40 51 39 70 L39 110 C38 128 33 146 22 161 "
+            "C14 171 6 176 0 176 C-6 176 -14 171 -22 161 C-33 146 -38 128 -39 110Z")
+    hood = ("M-76 220 C-94 150 -90 62 -51 23 C-34 7 -14 2 0 2 C14 2 34 7 51 23 C90 62 94 150 76 220 "
+            "C56 206 -56 206 -76 220Z")
+    opening = ("M-50 192 C-63 140 -59 67 -31 41 C-19 30 -8 27 0 27 C8 27 19 30 31 41 C59 67 63 140 50 192 "
+               "C30 204 -30 204 -50 192Z")
+    shoulders = f"M-70 200 C-98 204 -124 220 -136 {H} L136 {H} C124 220 98 204 70 200Z"
     d.defs.append(
-        f'<linearGradient id="{cloak}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{EMBER1}"/>'
-        f'<stop offset="1" stop-color="#05301B"/></linearGradient>'
-        f'<linearGradient id="{hood}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14A95F"/>'
-        f'<stop offset=".6" stop-color="{EMBER1}"/><stop offset="1" stop-color="#06472A"/></linearGradient>'
-        f'<linearGradient id="{steel}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/>'
-        f'<stop offset=".45" stop-color="{EMBER3}"/><stop offset="1" stop-color="#7C8797"/></linearGradient>'
-        f'<radialGradient id="{glow}" gradientUnits="userSpaceOnUse" cx="{n(cx)}" cy="{n(H * .45)}" r="{n(d.w * .42)}">'
-        f'<stop offset="0" stop-color="{EMBER2}" stop-opacity=".34"/><stop offset=".5" stop-color="{EMBER1}" '
-        f'stop-opacity=".1"/><stop offset="1" stop-color="{EMBER1}" stop-opacity="0"/></radialGradient>')
+        f'<linearGradient id="{cloth}" gradientUnits="userSpaceOnUse" x1="-110" y1="10" x2="120" y2="{H}">'
+        f'<stop offset="0" stop-color="#1C9A5C"/><stop offset=".38" stop-color="#0B6B3B"/>'
+        f'<stop offset=".75" stop-color="#06402A"/><stop offset="1" stop-color="#03231A"/></linearGradient>'
+        f'<linearGradient id="{shade}" gradientUnits="userSpaceOnUse" x1="0" y1="190" x2="0" y2="{H}">'
+        f'<stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".5" stop-color="#000" stop-opacity=".12"/>'
+        f'<stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>'
+        f'<linearGradient id="{steel}" gradientUnits="userSpaceOnUse" x1="-36" y1="44" x2="30" y2="172">'
+        f'<stop offset="0" stop-color="#E9EEF3"/><stop offset=".3" stop-color="#B3BDC8"/>'
+        f'<stop offset=".62" stop-color="#7F8997"/><stop offset="1" stop-color="#454D5A"/></linearGradient>'
+        f'<linearGradient id="{side}" gradientUnits="userSpaceOnUse" x1="-40" y1="0" x2="40" y2="0">'
+        f'<stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/>'
+        f'<stop offset=".6" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".5"/>'
+        f'</linearGradient>'
+        f'<radialGradient id="{void}" gradientUnits="userSpaceOnUse" cx="0" cy="120" r="90">'
+        f'<stop offset="0" stop-color="#07130D"/><stop offset="1" stop-color="#010302"/></radialGradient>'
+        f'<radialGradient id="{glow}" gradientUnits="userSpaceOnUse" cx="{n(cx)}" cy="{n(H * .42)}" r="{n(d.w * .4)}">'
+        f'<stop offset="0" stop-color="{EMBER2}" stop-opacity=".3"/><stop offset=".45" stop-color="{EMBER1}" '
+        f'stop-opacity=".1"/><stop offset="1" stop-color="{EMBER1}" stop-opacity="0"/></radialGradient>'
+        f'<radialGradient id="{rivet}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F4F7FA"/>'
+        f'<stop offset=".5" stop-color="#8E98A8"/><stop offset="1" stop-color="#2E343E"/></radialGradient>'
+        f'<radialGradient id="{disc}" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#F4F7FA"/>'
+        f'<stop offset=".45" stop-color="#A9B3BF"/><stop offset="1" stop-color="#3A414C"/></radialGradient>'
+        f'<radialGradient id="{iris}"><stop offset="0" stop-color="#F2FFF8"/><stop offset=".35" stop-color="{EMBER2}"/>'
+        f'<stop offset="1" stop-color="{EMBER1}" stop-opacity="0"/></radialGradient>'
+        f'<linearGradient id="{hem}" gradientUnits="userSpaceOnUse" x1="-60" y1="30" x2="60" y2="190">'
+        f'<stop offset="0" stop-color="#3DCB86"/><stop offset=".5" stop-color="#0F7443"/>'
+        f'<stop offset="1" stop-color="#063A22"/></linearGradient>'
+        f'<filter id="{soft}" filterUnits="userSpaceOnUse" x="-220" y="-30" width="440" height="330"><feGaussianBlur stdDeviation="2.2"/></filter>'
+        f'<filter id="{softer}" filterUnits="userSpaceOnUse" x="-220" y="-30" width="440" height="330"><feGaussianBlur stdDeviation="6"/></filter>'
+        # woven cloth and brushed steel: noise turned into faint dark and light specks
+        f'<filter id="{weave}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" '
+        f'baseFrequency=".7 1.3" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  '
+        f'0 0 0 -1.5 .95"/></filter>'
+        f'<filter id="{brushed}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" '
+        f'baseFrequency=".035 1.1" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  '
+        f'0 0 0 -1.6 .9"/></filter>'
+        f'<clipPath id="{mclip}"><path d="{mask}"/></clipPath>'
+        f'<clipPath id="{gclip}"><path d="{hood}"/><path d="{shoulders}"/></clipPath>')
     end = DOOM + .45
     steps = ((0, 0), (.22, 1), (DOOM, 1), (DOOM + .07, .12), (DOOM + .15, .9), (DOOM + .26, .25), (DOOM + .34, .55), (end, 0))
     d.css.append("@keyframes doom{" + "".join(f"{n(100 * t / end)}%{{opacity:{a}}}" for t, a in steps) + "}"
-                 "@keyframes glare{0%,100%{opacity:.75}50%{opacity:1}}")
-    dark, seam = "#05080C", "#5A6474"
+                 "@keyframes glare{0%,100%{opacity:.7}50%{opacity:1}}")
+    dark, seam = "#020403", "#2B313B"
+
+    def fold(path, w, a, color="#000"):
+        return (f'<path d="{path}" fill="none" stroke="{color}" stroke-opacity="{a}" stroke-width="{w}" '
+                f'stroke-linecap="round" filter="url(#{soft})"/>')
 
     def eye(s):
-        """One eye socket and the light in it; s is -1 for the left, 1 for the right."""
-        return (f'<path d="M{6 * s} 87 L{35 * s} 76 L{33 * s} 97 L{9 * s} 100Z" fill="{dark}"/>'
-                f'<g class="pop" style="animation-delay:.5s"><g style="animation:glare 0.5s ease-in-out 1s infinite">'
-                f'<ellipse cx="{21 * s}" cy="90" rx="13" ry="6.5" fill="{EMBER2}" opacity=".35"/>'
-                f'<path d="M{11 * s} 91.5 L{30 * s} 84 L{29 * s} 93 L{13 * s} 95.5Z" fill="{EMBER2}"/>'
-                f'<path d="M{15 * s} 91.5 L{27 * s} 87 L{26.5 * s} 91 L{16 * s} 93Z" fill="#EFFFF6"/></g></g>')
+        """One eye slot, sunk under the brow, and the light in it; s is -1 for the left, 1 for the right."""
+        slot = f"M{8 * s} 92.5 L{31 * s} 87.5 L{30.5 * s} 99.5 L{10 * s} 103Z"
+        return (f'<path d="{slot}" fill="{dark}"/>'
+                f'<path d="M{8 * s} 92.5 L{31 * s} 87.5" fill="none" stroke="#000" stroke-opacity=".7" stroke-width="2.4"/>'
+                f'<path d="M{10 * s} 103 L{30.5 * s} 99.5" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width=".7"/>'
+                f'<g class="fade" style="animation-delay:.45s"><g style="animation:glare .6s ease-in-out 1s infinite">'
+                f'<ellipse cx="{20 * s}" cy="96" rx="15" ry="8" fill="{EMBER2}" opacity=".32" filter="url(#{soft})"/>'
+                f'<ellipse cx="{20 * s}" cy="96" rx="7.5" ry="4.2" fill="url(#{iris})"/>'
+                f'<ellipse cx="{20 * s}" cy="96" rx="2.6" ry="1.7" fill="#fff"/></g></g>')
 
-    rivets = "".join(f'<circle cx="{x}" cy="{y}" r="2.3" fill="#8E98A8" stroke="{seam}" stroke-width=".8"/>'
-                     for x, y in ((-37, 58), (37, 58), (-39, 112), (39, 112), (-22, 152), (22, 152), (0, 46)))
-    bars = "".join(f'<path d="M{x} 133 V149" stroke="{EMBER3}" stroke-width="2.6"/>' for x in (-14, -7, 0, 7, 14))
-    figure = (
-        # cloak over the shoulders, with a darker fold down the front
-        f'<path d="M-235 {H} C-215 205 -150 172 -74 160 L74 160 C150 172 215 205 235 {H}Z" fill="url(#{cloak})"/>'
-        f'<path d="M-30 {H} L-12 178 L12 178 L30 {H}Z" fill="#04291A"/>'
-        f'<path d="M-235 {H} C-215 205 -150 172 -74 160" fill="none" stroke="{EMBER2}" stroke-opacity=".5" stroke-width="1.5"/>'
-        f'<path d="M235 {H} C215 205 150 172 74 160" fill="none" stroke="{EMBER2}" stroke-opacity=".5" stroke-width="1.5"/>'
-        # hood, and the dark inside of it
-        f'<path d="M-96 206 C-126 120 -98 14 0 4 C98 14 126 120 96 206 C56 180 -56 180 -96 206Z" fill="url(#{hood})"/>'
-        f'<path d="M-66 178 C-84 116 -68 34 0 26 C68 34 84 116 66 178 C36 190 -36 190 -66 178Z" fill="{dark}"/>'
-        f'<path d="M0 4 C98 14 126 120 96 206" fill="none" stroke="{EMBER2}" stroke-opacity=".55" stroke-width="1.5"/>'
-        # clasp
-        f'<path d="M-62 196 Q0 226 62 196" fill="none" stroke="{EMBER3}" stroke-width="3"/>'
-        + "".join(f'<circle cx="{x}" cy="196" r="12" fill="url(#{steel})" stroke="{seam}" stroke-width="1.2"/>'
-                  f'<circle cx="{x}" cy="196" r="5" fill="none" stroke="{seam}" stroke-width="1"/>' for x in (-62, 62)) +
-        # mask
-        f'<path d="M-46 66 C-46 44 -22 38 0 38 C22 38 46 44 46 66 L44 122 C42 150 22 166 0 172 C-22 166 -42 150 -44 122Z" '
-        f'fill="url(#{steel})" stroke="{seam}" stroke-width="1.4"/>'
-        f'<path d="M-46 70 L-4 82 L0 78 L4 82 L46 70" fill="none" stroke="{seam}" stroke-width="1.6"/>'
-        f'<path d="M-44 118 L-20 126 M44 118 L20 126" fill="none" stroke="{seam}" stroke-width="1.2"/>'
-        f'<path d="M0 84 L-9 120 L0 125 L9 120Z" fill="#B4BEC9" stroke="{seam}" stroke-width="1.1"/>'
-        f'<rect x="-19" y="132" width="38" height="18" rx="2" fill="{dark}" stroke="{seam}" stroke-width="1.1"/>'
-        + bars + rivets + eye(-1) + eye(1))
+    def stud(x, y, r=1.7):
+        return (f'<circle cx="{x + .5}" cy="{y + .7}" r="{r + .5}" fill="#000" opacity=".45"/>'
+                f'<circle cx="{x}" cy="{y}" r="{r}" fill="url(#{rivet})"/>')
+
+    studs = "".join(stud(x, y) for x, y in ((-33, 56), (33, 56), (-34, 112), (34, 112), (-19, 156), (19, 156),
+                                             (-13, 47), (13, 47)))
+    slits = "".join(f'<rect x="{x - 1.3}" y="140" width="2.6" height="13" rx="1.1" fill="{dark}"/>'
+                    f'<path d="M{x + 1.6} 140.5 V152.5" stroke="#fff" stroke-opacity=".28" stroke-width=".6"/>'
+                    for x in (-15, -10, -5, 0, 5, 10, 15))
+    garment = (
+        f'<path d="{shoulders}" fill="url(#{cloth})"/>'
+        f'<path d="{shoulders}" fill="url(#{shade})"/>'
+        f'<path d="{hood}" fill="url(#{cloth})"/>'
+        f'<g clip-path="url(#{gclip})">'
+        # folds: where the hood gathers at the neck and the cloak hangs off the shoulders
+        + fold("M-66 58 C-84 110 -82 168 -70 212", 9, .4) + fold("M-58 46 C-75 100 -75 160 -63 204", 4, .2, "#7DFFC0")
+        + fold("M70 60 C86 112 84 170 72 212", 12, .5) + fold("M-28 12 C-47 22 -62 44 -69 70", 5, .22, "#7DFFC0")
+        + fold("M28 12 C47 22 62 44 69 70", 8, .4)
+        + fold(f"M-60 214 C-84 224 -100 242 -106 {H}", 7, .4) + fold(f"M-74 208 C-100 214 -118 232 -126 {H}", 3, .2, "#7DFFC0")
+        + fold(f"M60 214 C84 224 100 242 106 {H}", 9, .5)
+        + fold(f"M-12 222 C-20 236 -30 250 -40 {H}", 7, .45) + fold(f"M12 222 C20 236 30 250 40 {H}", 7, .5)
+        + fold(f"M0 224 V{H}", 10, .6)
+        + fold("M-76 220 C-56 206 56 206 76 220", 10, .55)
+        + f'<rect x="-150" y="0" width="300" height="{H}" filter="url(#{weave})" opacity=".5"/></g>'
+        # the inside of the hood, its hem catching the light, and the storm light along its far edge
+        f'<path d="{opening}" fill="url(#{void})"/>'
+        f'<path d="{opening}" fill="none" stroke="url(#{hem})" stroke-width="2.4"/>'
+        f'<g clip-path="url(#{gclip})"><path d="M14 2 C34 7 51 23 C90 62 94 150 80 214" fill="none" stroke="#BFFFE0" '
+        f'stroke-opacity=".55" stroke-width="3" filter="url(#{soft})"/>'
+        f'<path d="M84 204 C104 210 124 224 134 {H}" fill="none" stroke="#BFFFE0" stroke-opacity=".3" stroke-width="3" '
+        f'filter="url(#{soft})"/></g>')
+    clasp = (
+        f'<path d="M-40 214 Q0 234 40 214" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="4.5" '
+        f'transform="translate(0 2)"/>'
+        f'<path d="M-40 214 Q0 234 40 214" fill="none" stroke="#9AA4B1" stroke-width="2.6"/>'
+        f'<path d="M-40 214 Q0 234 40 214" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".7" '
+        f'transform="translate(0 -.8)"/>'
+        + "".join(f'<circle cx="{x + 1}" cy="216" r="10" fill="#000" opacity=".5" filter="url(#{soft})"/>'
+                  f'<circle cx="{x}" cy="214" r="8.5" fill="url(#{disc})" stroke="{seam}" stroke-width=".8"/>'
+                  f'<circle cx="{x}" cy="214" r="4.6" fill="none" stroke="{seam}" stroke-opacity=".7" stroke-width=".8"/>'
+                  f'<circle cx="{x - 2.4}" cy="211.2" r="1.6" fill="#fff" opacity=".8"/>' for x in (-40, 40)))
+    plate = (
+        # the shadow the mask throws back into the hood, then the plate and its thickness
+        f'<path d="{mask}" fill="#000" opacity=".8" transform="translate(3 5)" filter="url(#{soft})"/>'
+        f'<path d="{mask}" fill="#1B2028" transform="translate(1.4 1.8)"/>'
+        f'<path d="{mask}" fill="url(#{steel})"/>'
+        f'<g clip-path="url(#{mclip})">'
+        f'<rect x="-45" y="36" width="90" height="145" filter="url(#{brushed})" opacity=".55"/>'
+        f'<rect x="-45" y="36" width="90" height="145" fill="url(#{side})"/>'
+        # cheek and jaw planes
+        f'<path d="M-39 108 L-15 120 L-11 141 L-22 161Z" fill="#fff" opacity=".1"/>'
+        f'<path d="M39 108 L15 120 L11 141 L22 161Z" fill="#000" opacity=".22"/>'
+        f'<path d="M-11 157 L11 157 L8 176 L-8 176Z" fill="#000" opacity=".18"/>'
+        # the hood's shadow over the forehead, and the light it lets through
+        f'<ellipse cx="2" cy="36" rx="46" ry="22" fill="#000" opacity=".6" filter="url(#{softer})"/>'
+        f'<ellipse cx="-17" cy="65" rx="13" ry="6" fill="#fff" opacity=".5" filter="url(#{soft})" '
+        f'transform="rotate(-16 -17 65)"/>'
+        f'<ellipse cx="-26" cy="124" rx="5" ry="13" fill="#fff" opacity=".22" filter="url(#{soft})"/>'
+        f'<path d="M24 160 C33 146 38 128 39 110" fill="none" stroke="{EMBER2}" stroke-opacity=".4" stroke-width="3" '
+        f'filter="url(#{soft})"/>'
+        # brow ridge with the shadow it drops over the eyes
+        f'<path d="M-39 82 L-7 91 L0 87 L7 91 L39 82 L39 96 L-39 96Z" fill="#000" opacity=".4" filter="url(#{soft})"/>'
+        f'<path d="M-39 75 L-7 84.5 L0 80.5 L7 84.5 L39 75 L39 81.5 L7 91 L0 87 L-7 91 L-39 81.5Z" fill="#C3CCD6"/>'
+        f'<path d="M0 80.5 L7 84.5 L39 75 L39 81.5 L7 91 L0 87Z" fill="#000" opacity=".3"/>'
+        f'<path d="M-39 75 L-7 84.5 L0 80.5 L7 84.5 L39 75" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/>'
+        f'<path d="M-39 81.5 L-7 91 L0 87 L7 91 L39 81.5" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="1"/>'
+        # seams, dents and scratches
+        f'<path d="M-39 110 L-15 120 L-11 141 M39 110 L15 120 L11 141 M-11 141 L-22 161 M11 141 L22 161" fill="none" '
+        f'stroke="#000" stroke-opacity=".4" stroke-width=".9"/>'
+        f'<path d="M-39.6 110.8 L-15.6 120.8 L-11.6 141.8" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width=".6"/>'
+        f'<path d="M-28 52 L-17 60 M-23 51 L-19 55 M20 62 L30 57 M-31 132 L-25 147 M24 126 L28 136 M-6 60 L3 66 '
+        f'M12 166 L17 160" fill="none" stroke="#000" stroke-opacity=".3" stroke-width=".5"/>'
+        f'<path d="M-27.5 52.7 L-16.5 60.7 M20.3 62.8 L30.3 57.8 M-30.4 132.6 L-24.4 147.6" fill="none" stroke="#fff" '
+        f'stroke-opacity=".35" stroke-width=".4"/></g>'
+        # nose: lit on one side, in shadow on the other
+        f'<path d="M0 87 L8.5 124 L0 130 L-8.5 124Z" fill="#000" opacity=".4" transform="translate(2 2.5)" '
+        f'filter="url(#{soft})"/>'
+        f'<path d="M0 87 L-8.5 124 L0 130Z" fill="#CFD7DF"/><path d="M0 87 L8.5 124 L0 130Z" fill="#5C6573"/>'
+        f'<path d="M0 87 L0 130" stroke="#fff" stroke-opacity=".6" stroke-width=".7"/>'
+        f'<path d="M-4 124.5 L0 127.5 L4 124.5" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="1"/>'
+        # mouth: slits cut through the plate
+        f'<rect x="-20" y="136.5" width="40" height="20" rx="2.5" fill="#000" opacity=".2"/>'
+        f'<rect x="-20" y="136.5" width="40" height="20" rx="2.5" fill="none" stroke="#000" stroke-opacity=".4" '
+        f'stroke-width=".7"/>'
+        + slits + studs + eye(-1) + eye(1) +
+        # edge light
+        f'<path d="M-39 110 L-39 70 C-40 51 -25 41 0 41" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".9"/>'
+        f'<path d="{mask}" fill="none" stroke="#11151B" stroke-opacity=".7" stroke-width=".8"/>')
     d.add(f'<g clip-path="url(#{d.clip})"><g opacity="0" style="animation:doom {n(end)}s linear both">'
           f'<rect width="{d.w}" height="{H}" fill="{BG}"/><rect width="{d.w}" height="{H}" fill="url(#{glow})"/>'
-          f'<g transform="translate({n(cx)} 0)">{figure}</g></g></g>',
-          d.bolt(cx + 70, -12, cx + 4, 40, delay=DOOM - .04, forks=3, rough=.3, width=1.5, flash=.55))
+          f'<g transform="translate({n(cx)} 0)">{garment}{plate}{clasp}</g></g></g>',
+          d.bolt(cx + 70, -12, cx + 4, 10, delay=DOOM - .04, forks=3, rough=.3, width=1.5, flash=.55))
 
 
 def intro(data):
