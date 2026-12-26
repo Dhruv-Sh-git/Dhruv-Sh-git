@@ -33,11 +33,76 @@ def upstream(data):
 INTRO = ("I’m an ECE undergrad at BIT Mesra, class of 2027,", "and I work on ", "backend and AI-agent systems", ".")
 
 
+# How long the masked visitor holds the panel before the lightning takes him.
+DOOM = 1.5
+
+
+def _doom(d, cx):
+    """A hooded figure in a riveted silver mask and a green cloak. He fills the panel as the image
+    loads, a bolt hits him at DOOM seconds and he flickers out. Invisible when nothing animates."""
+    H = d.h
+    cloak, hood, steel, glow = (d.uid(p) for p in ("dk", "dh", "ds", "dg"))
+    d.defs.append(
+        f'<linearGradient id="{cloak}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{EMBER1}"/>'
+        f'<stop offset="1" stop-color="#05301B"/></linearGradient>'
+        f'<linearGradient id="{hood}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14A95F"/>'
+        f'<stop offset=".6" stop-color="{EMBER1}"/><stop offset="1" stop-color="#06472A"/></linearGradient>'
+        f'<linearGradient id="{steel}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/>'
+        f'<stop offset=".45" stop-color="{EMBER3}"/><stop offset="1" stop-color="#7C8797"/></linearGradient>'
+        f'<radialGradient id="{glow}" gradientUnits="userSpaceOnUse" cx="{n(cx)}" cy="{n(H * .45)}" r="{n(d.w * .42)}">'
+        f'<stop offset="0" stop-color="{EMBER2}" stop-opacity=".34"/><stop offset=".5" stop-color="{EMBER1}" '
+        f'stop-opacity=".1"/><stop offset="1" stop-color="{EMBER1}" stop-opacity="0"/></radialGradient>')
+    end = DOOM + .45
+    steps = ((0, 0), (.22, 1), (DOOM, 1), (DOOM + .07, .12), (DOOM + .15, .9), (DOOM + .26, .25), (DOOM + .34, .55), (end, 0))
+    d.css.append("@keyframes doom{" + "".join(f"{n(100 * t / end)}%{{opacity:{a}}}" for t, a in steps) + "}"
+                 "@keyframes glare{0%,100%{opacity:.75}50%{opacity:1}}")
+    dark, seam = "#05080C", "#5A6474"
+
+    def eye(s):
+        """One eye socket and the light in it; s is -1 for the left, 1 for the right."""
+        return (f'<path d="M{6 * s} 87 L{35 * s} 76 L{33 * s} 97 L{9 * s} 100Z" fill="{dark}"/>'
+                f'<g class="pop" style="animation-delay:.5s"><g style="animation:glare 0.5s ease-in-out 1s infinite">'
+                f'<ellipse cx="{21 * s}" cy="90" rx="13" ry="6.5" fill="{EMBER2}" opacity=".35"/>'
+                f'<path d="M{11 * s} 91.5 L{30 * s} 84 L{29 * s} 93 L{13 * s} 95.5Z" fill="{EMBER2}"/>'
+                f'<path d="M{15 * s} 91.5 L{27 * s} 87 L{26.5 * s} 91 L{16 * s} 93Z" fill="#EFFFF6"/></g></g>')
+
+    rivets = "".join(f'<circle cx="{x}" cy="{y}" r="2.3" fill="#8E98A8" stroke="{seam}" stroke-width=".8"/>'
+                     for x, y in ((-37, 58), (37, 58), (-39, 112), (39, 112), (-22, 152), (22, 152), (0, 46)))
+    bars = "".join(f'<path d="M{x} 133 V149" stroke="{EMBER3}" stroke-width="2.6"/>' for x in (-14, -7, 0, 7, 14))
+    figure = (
+        # cloak over the shoulders, with a darker fold down the front
+        f'<path d="M-235 {H} C-215 205 -150 172 -74 160 L74 160 C150 172 215 205 235 {H}Z" fill="url(#{cloak})"/>'
+        f'<path d="M-30 {H} L-12 178 L12 178 L30 {H}Z" fill="#04291A"/>'
+        f'<path d="M-235 {H} C-215 205 -150 172 -74 160" fill="none" stroke="{EMBER2}" stroke-opacity=".5" stroke-width="1.5"/>'
+        f'<path d="M235 {H} C215 205 150 172 74 160" fill="none" stroke="{EMBER2}" stroke-opacity=".5" stroke-width="1.5"/>'
+        # hood, and the dark inside of it
+        f'<path d="M-96 206 C-126 120 -98 14 0 4 C98 14 126 120 96 206 C56 180 -56 180 -96 206Z" fill="url(#{hood})"/>'
+        f'<path d="M-66 178 C-84 116 -68 34 0 26 C68 34 84 116 66 178 C36 190 -36 190 -66 178Z" fill="{dark}"/>'
+        f'<path d="M0 4 C98 14 126 120 96 206" fill="none" stroke="{EMBER2}" stroke-opacity=".55" stroke-width="1.5"/>'
+        # clasp
+        f'<path d="M-62 196 Q0 226 62 196" fill="none" stroke="{EMBER3}" stroke-width="3"/>'
+        + "".join(f'<circle cx="{x}" cy="196" r="12" fill="url(#{steel})" stroke="{seam}" stroke-width="1.2"/>'
+                  f'<circle cx="{x}" cy="196" r="5" fill="none" stroke="{seam}" stroke-width="1"/>' for x in (-62, 62)) +
+        # mask
+        f'<path d="M-46 66 C-46 44 -22 38 0 38 C22 38 46 44 46 66 L44 122 C42 150 22 166 0 172 C-22 166 -42 150 -44 122Z" '
+        f'fill="url(#{steel})" stroke="{seam}" stroke-width="1.4"/>'
+        f'<path d="M-46 70 L-4 82 L0 78 L4 82 L46 70" fill="none" stroke="{seam}" stroke-width="1.6"/>'
+        f'<path d="M-44 118 L-20 126 M44 118 L20 126" fill="none" stroke="{seam}" stroke-width="1.2"/>'
+        f'<path d="M0 84 L-9 120 L0 125 L9 120Z" fill="#B4BEC9" stroke="{seam}" stroke-width="1.1"/>'
+        f'<rect x="-19" y="132" width="38" height="18" rx="2" fill="{dark}" stroke="{seam}" stroke-width="1.1"/>'
+        + bars + rivets + eye(-1) + eye(1))
+    d.add(f'<g clip-path="url(#{d.clip})"><g opacity="0" style="animation:doom {n(end)}s linear both">'
+          f'<rect width="{d.w}" height="{H}" fill="{BG}"/><rect width="{d.w}" height="{H}" fill="url(#{glow})"/>'
+          f'<g transform="translate({n(cx)} 0)">{figure}</g></g></g>',
+          d.bolt(cx + 70, -12, cx + 4, 40, delay=DOOM - .04, forks=3, rough=.3, width=1.5, flash=.55))
+
+
 def intro(data):
     up, lc, cf = upstream(data), data["leetcode"], data["codeforces"]
     H = 262
+    T = DOOM  # everything below waits for the masked visitor to leave
     d = Doc(W, H, f"{INTRO[0]} {INTRO[1]}{INTRO[2]}{INTRO[3]}")
-    d.backdrop(glow=(0.82, 0.0), glow_strength=0.24)
+    d.backdrop(glow=(0.82, 0.0), glow_strength=0.24, spark_delay=T, zap_delay=T)
     X, track = 56, -0.8
     size = 42
     while measure(INTRO[0], size, "d7", track) > W - 2 * X:
@@ -45,29 +110,30 @@ def intro(data):
     y1, y2, y3 = 92, 92 + size * 1.3, 92 + size * 1.3 + 62
     x = X + measure(INTRO[1], size, "d7", track)
     pw = measure(INTRO[2], size, "d7", track)
-    # the storm: one bolt lands on the ember phrase as the page loads, the rest keep rolling in behind
-    d.add(d.bolt(x + pw * .62, -12, x + pw * .5, y2 - size * .78, delay=.35, every=11, forks=3, width=1.25, flash=.16),
-          d.bolt(W * .9, -12, W * .82, H * .7, delay=.1, every=7.3, forks=2, rough=.24, flash=.05),
-          d.bolt(W * .16, -12, W * .24, H * .42, delay=.62, every=9.1, forks=2, width=.8),
-          d.bolt(W * .99, H * .3, W * .7, H * 1.02, delay=3.4, every=8.3, forks=2, width=.7),
-          d.bolt(W * .44, -12, W * .37, H * .3, delay=5.2, every=12.7, forks=1, width=.7),
-          d.embers(26, 20, W - 20, H + 4, H * .9))
-    d.add(d.words(INTRO[0], X, y1, size, "d7", TEXT, track=track, delay=.2, step=.05),
-          f'<g class="slam" style="animation-delay:.55s">', d.text(INTRO[1], X, y2, size, "d7", TEXT, track=track))
+    # the storm: one bolt lands on the ember phrase as the profile appears, the rest keep rolling in behind
+    d.add(d.bolt(x + pw * .62, -12, x + pw * .5, y2 - size * .78, delay=T + .35, every=11, forks=3, width=1.25, flash=.16),
+          d.bolt(W * .9, -12, W * .82, H * .7, delay=T + .1, every=7.3, forks=2, rough=.24, flash=.05),
+          d.bolt(W * .16, -12, W * .24, H * .42, delay=T + .62, every=9.1, forks=2, width=.8),
+          d.bolt(W * .99, H * .3, W * .7, H * 1.02, delay=T + 3.4, every=8.3, forks=2, width=.7),
+          d.bolt(W * .44, -12, W * .37, H * .3, delay=T + 5.2, every=12.7, forks=1, width=.7),
+          d.embers(26, 20, W - 20, H + 4, H * .9, delay=T + .5))
+    d.add(d.words(INTRO[0], X, y1, size, "d7", TEXT, track=track, delay=T + .2, step=.05),
+          f'<g class="slam" style="animation-delay:{n(T + .55)}s">', d.text(INTRO[1], X, y2, size, "d7", TEXT, track=track))
     d.add(d.ember_text(INTRO[2], x, y2, size, "d7", track=track))
     d.add(d.text(INTRO[3], x + pw, y2, size, "d7", TEXT, track=track), "</g>")
     # where the bolt lands
     d.css.append("@keyframes ring{0%{opacity:0;transform:scale(.2)}1.2%{opacity:.9}8%,100%{opacity:0;transform:scale(3.4)}}")
     d.add(f'<circle cx="{n(x + pw * .5)}" cy="{n(y2 - size * .4)}" r="26" fill="none" stroke="{EMBER3}" '
           f'stroke-width="2" opacity="0" style="transform-box:fill-box;transform-origin:center;'
-          f'animation:ring 11s ease-out .4s infinite both"/>')
+          f'animation:ring 11s ease-out {n(T + .4)}s infinite both"/>')
     phrases = [f"{up['merged']} pull requests merged upstream, {up['open']} more in review",
                f"LeetCode {lc['badge']} · {lc['rating']}",
                f"Codeforces {cf['rank'].title()} · {cf['rating']}",
                "1000+ DSA problems solved across platforms"]
-    d.add(f'<g class="fade" style="animation-delay:1s">{d.text("›", X, y3, 19, "m7", EMBER2)}',
-          typed(d, phrases, X + 22, y3, 19, "m4", SOFT), "</g>",
-          d.sheen(delay=1.1, every=9))
+    d.add(f'<g class="fade" style="animation-delay:{n(T + 1)}s">{d.text("›", X, y3, 19, "m7", EMBER2)}',
+          typed(d, phrases, X + 22, y3, 19, "m4", SOFT, begin=T), "</g>",
+          d.sheen(delay=T + 1.1, every=9))
+    _doom(d, W / 2)
     return d.render()
 
 

@@ -230,7 +230,7 @@ class Doc:
                + self.text(label, x + pad, y + h / 2 + size * 0.35, size, font, fill))
         return svg, w
 
-    def backdrop(self, glow=(0.84, 0.1), radius=28, grid=True, glow_strength=0.2, spark=True, spark_delay=0.0):
+    def backdrop(self, glow=(0.84, 0.1), radius=28, grid=True, glow_strength=0.2, spark=True, spark_delay=0.0, zap_delay=0.0):
         """Rounded dark panel with a dot grid and an ember glow. Returns the clip id.
 
         The border lights up once as the image loads, then a spark keeps circling it.
@@ -259,7 +259,7 @@ class Doc:
         self.clip = clip
         edge = rrect(.5, .5, self.w - 1, self.h - 1, radius)
         self.add(f'<path class="zap" pathLength="1" d="{edge}" fill="none" stroke="url(#{self.ember((0, 0, self.w, 0))})" '
-                 f'stroke-width="2" opacity="0"/>')
+                 f'stroke-width="2" opacity="0" style="animation-delay:{n(zap_delay)}s"/>')
         if spark:
             self.add(self.comet(edge, max(5, (self.w + self.h) / 130), 1.4 + spark_delay))
         return clip
@@ -411,8 +411,8 @@ class Doc:
         )
 
 
-def typed(doc, phrases, x, y, size, font="m4", fill=TEXT, cursor=EMBER2, hold=2.6):
-    """Phrases typed out one after another, forever. Rests on the first phrase."""
+def typed(doc, phrases, x, y, size, font="m4", fill=TEXT, cursor=EMBER2, hold=2.6, begin=0.0):
+    """Phrases typed out one after another, forever, starting after begin. Rests on the first phrase."""
     type_cps, erase_cps, gap = 26.0, 70.0, 0.35
     spans = [len(p) / type_cps + hold + len(p) / erase_cps + gap for p in phrases]
     total = sum(spans)
@@ -435,7 +435,7 @@ def typed(doc, phrases, x, y, size, font="m4", fill=TEXT, cursor=EMBER2, hold=2.
         rest = widths[-1] + 4 if i == 0 else 0
         doc.defs.append(
             f'<clipPath id="{cid}"><rect x="{n(x - 1)}" y="{n(y - size)}" height="{n(size * 1.5)}" '
-            f'width="{n(rest)}"><animate attributeName="width" calcMode="discrete" dur="{n(total)}s" '
+            f'width="{n(rest)}"><animate attributeName="width" calcMode="discrete" dur="{n(total)}s" begin="{n(begin)}s" '
             f'repeatCount="indefinite" values="{";".join(n(v + (2 if v else 0)) for v in vals)}" '
             f'keyTimes="{";".join(f"{t / total:.4f}" for t in times)}"/></rect></clipPath>')
         out.append(f'<g clip-path="url(#{cid})">{doc.text(p, x, y, size, font, fill)}</g>')
@@ -446,7 +446,7 @@ def typed(doc, phrases, x, y, size, font="m4", fill=TEXT, cursor=EMBER2, hold=2.
     out.append(
         f'<rect x="{n(first)}" y="{n(y - size * 0.82)}" width="{n(size * 0.52)}" height="{n(size * 1.02)}" '
         f'fill="{cursor}" style="animation:blink 1.1s step-end infinite">'
-        f'<animate attributeName="x" calcMode="discrete" dur="{n(total)}s" repeatCount="indefinite" '
+        f'<animate attributeName="x" calcMode="discrete" dur="{n(total)}s" begin="{n(begin)}s" repeatCount="indefinite" '
         f'values="{";".join(n(v + 5) for v in cur_x)}" '
         f'keyTimes="{";".join(f"{t / total:.4f}" for t in cur_t)}"/></rect>')
     return "".join(out)
