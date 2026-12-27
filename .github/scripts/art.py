@@ -34,7 +34,7 @@ INTRO = ("I’m an ECE undergrad at BIT Mesra, class of 2027,", "and I work on "
 
 
 # How long the masked visitor holds the panel before the lightning takes him.
-DOOM = 2.5
+DOOM = 1.75
 
 
 def _doom(d, cx):
