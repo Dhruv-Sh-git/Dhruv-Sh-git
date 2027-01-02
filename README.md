@@ -28,7 +28,7 @@
 
 <!-- OSS:START -->
 <p align="center">
-  <a href="https://github.com/apache/iceberg-python/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><img src="assets/oss-apache-iceberg-python.svg" width="100%" alt="apache/iceberg-python: 25 merged" /></a>
+  <a href="https://github.com/apache/iceberg-python/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><img src="assets/oss-apache-iceberg-python.svg" width="100%" alt="apache/iceberg-python: 28 merged" /></a>
   <a href="https://github.com/kubernetes-sigs/inference-perf/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><img src="assets/oss-kubernetes-sigs-inference-perf.svg" width="100%" alt="kubernetes-sigs/inference-perf: 11 merged" /></a>
   <a href="https://github.com/NVIDIA/NeMo-Relay/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><img src="assets/oss-nvidia-nemo-relay.svg" width="100%" alt="NVIDIA/NeMo-Relay: 10 merged" /></a>
   <a href="https://github.com/aws-powertools/powertools-lambda-typescript/pulls?q=is%3Apr+author%3ADhruv-Sh-git"><img src="assets/oss-aws-powertools-powertools-lambda-typescript.svg" width="100%" alt="aws-powertools/powertools-lambda-typescript: 9 merged" /></a>
@@ -47,8 +47,8 @@
 
 <table>
   <tr><th align="left">Repository</th><th>Merged</th><th>In review</th><th align="left"></th></tr>
-  <tr><td><img src="https://github.com/apache.png?size=32" width="16" height="16" alt="" align="top" /> <a href="https://github.com/apache/iceberg-python/pulls?q=is%3Apr+author%3ADhruv-Sh-git">apache/iceberg-python</a></td><td align="center">25</td><td align="center">9</td><td><code>█████████████████████████░░░░░░░░░</code></td></tr>
-  <tr><td><img src="https://github.com/kubernetes-sigs.png?size=32" width="16" height="16" alt="" align="top" /> <a href="https://github.com/kubernetes-sigs/inference-perf/pulls?q=is%3Apr+author%3ADhruv-Sh-git">kubernetes-sigs/inference-perf</a></td><td align="center">11</td><td align="center">2</td><td><code>███████████░░</code></td></tr>
+  <tr><td><img src="https://github.com/apache.png?size=32" width="16" height="16" alt="" align="top" /> <a href="https://github.com/apache/iceberg-python/pulls?q=is%3Apr+author%3ADhruv-Sh-git">apache/iceberg-python</a></td><td align="center">28</td><td align="center">6</td><td><code>████████████████████████████░░░░░░</code></td></tr>
+  <tr><td><img src="https://github.com/kubernetes-sigs.png?size=32" width="16" height="16" alt="" align="top" /> <a href="https://github.com/kubernetes-sigs/inference-perf/pulls?q=is%3Apr+author%3ADhruv-Sh-git">kubernetes-sigs/inference-perf</a></td><td align="center">11</td><td align="center">5</td><td><code>███████████░░░░░</code></td></tr>
   <tr><td><img src="https://github.com/NVIDIA.png?size=32" width="16" height="16" alt="" align="top" /> <a href="https://github.com/NVIDIA/NeMo-Relay/pulls?q=is%3Apr+author%3ADhruv-Sh-git">NVIDIA/NeMo-Relay</a></td><td align="center">10</td><td align="center">0</td><td><code>██████████</code></td></tr>
   <tr><td><img src="https://github.com/aws-powertools.png?size=32" width="16" height="16" alt="" align="top" /> <a href="https://github.com/aws-powertools/powertools-lambda-typescript/pulls?q=is%3Apr+author%3ADhruv-Sh-git">aws-powertools/powertools-lambda-typescript</a></td><td align="center">9</td><td align="center">5</td><td><code>█████████░░░░░</code></td></tr>
   <tr><td><img src="https://github.com/GoogleCloudPlatform.png?size=32" width="16" height="16" alt="" align="top" /> <a href="https://github.com/GoogleCloudPlatform/k8s-aibom/pulls?q=is%3Apr+author%3ADhruv-Sh-git">GoogleCloudPlatform/k8s-aibom</a></td><td align="center">7</td><td align="center">3</td><td><code>███████░░░</code></td></tr>
